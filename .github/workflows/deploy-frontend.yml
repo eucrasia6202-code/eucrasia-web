@@ -30,9 +30,8 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
-      # vite build directly (skips the `prebuild` image re-compression step,
-      # which rewrites assets and is meant to be run by hand)
-      - run: npx vite build
+      # image compression is a manual step: npm run compress-images
+      - run: npm run build
 
       - name: Publish dist/ to deploy branch
         uses: peaceiris/actions-gh-pages@v4

@@ -4,14 +4,14 @@
     "version": "0.0.0",
     "type": "module",
     "scripts": {
-        "prebuild": "node compress_images.cjs",
         "dev": "vite",
         "build": "vite build",
         "preview": "vite preview",
         "server": "node server/index.js",
         "server:dev": "node --watch server/index.js",
         "build:all": "npm run build && npm install --prefix server",
-        "dev:all": "concurrently \"npm run dev\" \"npm run server:dev\""
+        "dev:all": "concurrently \"npm run dev\" \"npm run server:dev\"",
+        "compress-images": "node compress_images.cjs"
     },
     "dependencies": {
         "@supabase/supabase-js": "^2.95.1",
