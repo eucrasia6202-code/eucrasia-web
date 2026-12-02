@@ -1,0 +1,136 @@
+/* ===================================================================
+   Commerce + account pages — visual restyle only (no markup changes).
+   Cart, Checkout, Login, Profile, Order history, Legal.
+   Loaded after page CSS via main.jsx; tokens from eu-ui.css.
+   =================================================================== */
+
+/* Shared legacy primitives (site.css) brought in line */
+html .chip-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 0; border: 0; background: none; border-radius: 0;
+  font-size: 15px; font-weight: 500; letter-spacing: normal; text-transform: none;
+  color: var(--eu-teal);
+}
+html .chip-pill::before { content: ""; width: 28px; height: 1.5px; background: var(--eu-brass); }
+html .card-base {
+  border-radius: var(--eu-radius) !important;
+  border: 1px solid var(--eu-line) !important;
+  background: #fff;
+  box-shadow: none !important;
+}
+
+/* ---------- Cart ---------- */
+html .cart-page { background: #fff; font-family: var(--eu-ff-text); color: var(--eu-ink); }
+html .cart-page .section-spacing { padding-top: clamp(32px, 4vw, 56px) !important; }
+html .cart-page h1 { font-family: var(--eu-ff-disp) !important; color: var(--eu-forest); font-weight: 600; letter-spacing: -0.01em; }
+html .cart-chip {
+  padding: 0; border: 0; background: none; border-radius: 0;
+  font-size: 15px; font-weight: 500; letter-spacing: normal; text-transform: none; color: var(--eu-teal);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+html .cart-chip::before { content: ""; width: 28px; height: 1.5px; background: var(--eu-brass); }
+html .cart-card,
+html .summary-card {
+  border-radius: var(--eu-radius) !important;
+  border: 1px solid var(--eu-line) !important;
+  box-shadow: none !important;
+  background: #fff !important;
+}
+html .summary-card { background: var(--eu-mint) !important; border-color: var(--eu-mint-2) !important; }
+html .summary-title { font-family: var(--eu-ff-text) !important; font-weight: 600 !important; color: var(--eu-forest); }
+html .cart-item + .cart-item { border-top: 1px solid var(--eu-line); }
+html .cart-item-title { font-family: var(--eu-ff-text) !important; font-weight: 600 !important; color: var(--eu-forest) !important; }
+html .cart-item-image-wrapper { border-radius: 6px !important; border: 1px solid var(--eu-line); background: #fff !important; }
+html .cart-item-price { color: var(--eu-emerald) !important; }
+html .cart-qty { border-radius: 999px !important; border: 1px solid var(--eu-line) !important; background: #fff !important; }
+html .cart-qty-btn:focus-visible,
+html .btn-checkout:focus-visible,
+html .btn-continue:focus-visible,
+html .btn-remove:focus-visible,
+html .btn-clear:focus-visible { outline: 2px solid var(--eu-emerald); outline-offset: 2px; }
+html .btn-checkout {
+  background: var(--eu-emerald) !important; color: #fff !important;
+  border-radius: 999px !important; min-height: 52px; font-weight: 600 !important;
+  box-shadow: none !important; letter-spacing: normal !important; text-transform: none !important;
+}
+html .btn-checkout:hover { background: var(--eu-emerald-hi) !important; }
+html .btn-continue {
+  border: 1.5px solid var(--eu-forest) !important; color: var(--eu-forest) !important; background: transparent !important;
+  border-radius: 999px !important; font-weight: 600 !important;
+}
+html .btn-continue:hover { background: var(--eu-forest) !important; color: #fff !important; }
+html .btn-remove,
+html .btn-clear { text-transform: none !important; letter-spacing: normal !important; font-size: 14px !important; color: var(--eu-slate) !important; text-decoration: underline; text-underline-offset: 3px; }
+html .btn-remove:hover,
+html .btn-clear:hover { color: #b91c1c !important; }
+html .empty-cart-icon { background: var(--eu-mint) !important; color: var(--eu-forest) !important; box-shadow: none !important; }
+
+/* ---------- Checkout ---------- */
+html .checkout-page { padding-top: clamp(24px, 3vw, 48px) !important; font-family: var(--eu-ff-text); }
+html .checkout-page h1,
+html .checkout-page h2 { color: var(--eu-forest); letter-spacing: -0.015em; }
+html .checkout-page h1 { font-family: var(--eu-ff-disp); }
+html .checkout-field { gap: 8px; font-size: 15px; font-weight: 500; color: var(--eu-forest); }
+html .checkout-field input,
+html .checkout-field select,
+html .checkout-field textarea {
+  min-height: 50px; border-radius: 8px !important; border: 1px solid #c7d4ce !important;
+  padding: 12px 14px; font: 400 16px/1.4 var(--eu-ff-text) !important; color: var(--eu-ink); background: #fff;
+}
+html .checkout-field input:focus,
+html .checkout-field select:focus,
+html .checkout-field textarea:focus { border-color: var(--eu-emerald) !important; box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.15) !important; outline: none; }
+html .checkout-page button[type="submit"],
+html .checkout-page .bg-emerald-700 { background: var(--eu-emerald) !important; border-radius: 999px !important; }
+html .checkout-page button[type="submit"]:hover { background: var(--eu-emerald-hi) !important; }
+
+/* ---------- Login ---------- */
+html .auth-wrapper { font-family: var(--eu-ff-text) !important; }
+html .auth-left-panel { background: var(--eu-forest) !important; }
+html .auth-brand {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  padding: 14px 22px; border-radius: 10px; background: #fff; margin-bottom: 28px;
+}
+html .auth-brand img { height: 52px; width: auto; display: block; }
+html .auth-tagline-block p { font-family: var(--eu-ff-disp) !important; font-weight: 600 !important; }
+html .auth-feature-item svg { color: #6ee7b7 !important; }
+html .auth-header h2 { font-family: var(--eu-ff-text) !important; color: var(--eu-forest) !important; letter-spacing: -0.02em; }
+html .auth-field label { text-transform: none !important; letter-spacing: normal !important; font-size: 15px !important; font-weight: 500 !important; color: var(--eu-forest) !important; }
+html .auth-input-wrapper input { border-radius: 8px !important; border-color: #c7d4ce !important; min-height: 50px; font-family: var(--eu-ff-text) !important; }
+html .auth-input-wrapper input:focus { border-color: var(--eu-emerald) !important; box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.15) !important; }
+html .auth-submit-btn {
+  background: var(--eu-emerald) !important; border-radius: 999px !important; min-height: 52px;
+  text-transform: none !important; letter-spacing: normal !important; font-weight: 600 !important; box-shadow: none !important;
+}
+html .auth-submit-btn:hover { background: var(--eu-emerald-hi) !important; }
+html .auth-google-btn { border-radius: 999px !important; min-height: 50px; }
+html .auth-toggle { border-radius: 999px !important; }
+html .auth-toggle-btn { text-transform: none !important; letter-spacing: normal !important; font-weight: 600 !important; border-radius: 999px !important; }
+html .auth-forgot-password a,
+html .auth-footer-text button { color: var(--eu-emerald) !important; }
+
+/* ---------- Profile / Orders ---------- */
+html .profile-page,
+html .order-history-page { font-family: var(--eu-ff-text); color: var(--eu-ink); background: #fff; }
+html .profile-page h1,
+html .order-history-page h1 { font-family: var(--eu-ff-disp); color: var(--eu-forest); font-weight: 600; letter-spacing: -0.01em; }
+html .profile-label { text-transform: none !important; letter-spacing: normal !important; font-size: 14px !important; color: var(--eu-slate) !important; }
+html .profile-value { color: var(--eu-ink); font-weight: 500; }
+html .order-card { border-radius: var(--eu-radius) !important; border: 1px solid var(--eu-line) !important; box-shadow: none !important; }
+
+/* ---------- Legal ---------- */
+html .legal-page { font-family: var(--eu-ff-text); background: #fff; }
+html .legal-page h1 { font-family: var(--eu-ff-disp); color: var(--eu-forest); font-weight: 600; letter-spacing: -0.01em; }
+html .legal-content { max-width: 760px; font-size: 17px; line-height: 1.75; color: #1e293b; }
+html .legal-content h2 { color: var(--eu-forest) !important; font-weight: 600; letter-spacing: -0.015em; }
+html .legal-content a { color: var(--eu-emerald) !important; }
+html .legal-content li::marker { color: var(--eu-brass); }
+
+/* Back-to-top button (shared component) */
+html [aria-label="Back to top"] { background: var(--eu-forest) !important; box-shadow: 0 8px 20px rgba(11, 47, 34, 0.2) !important; }
+
+html [aria-label="Back to top"] svg { animation: none !important; }
+@media (max-width: 900px) {
+  html body:has(.pp-mobilebar) [aria-label="Back to top"] { bottom: 88px !important; }
+  html [aria-label="Back to top"] { right: 16px !important; bottom: 16px; padding: 12px !important; }
+}

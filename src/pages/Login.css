@@ -105,7 +105,7 @@
   color: #64748b;
   cursor: pointer;
   transition: all 0.2s ease;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.05em;
 }
 
@@ -151,7 +151,7 @@
   font-size: 0.8rem;
   font-weight: 700;
   color: #475569;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.05em;
 }
 
@@ -239,7 +239,7 @@
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.05em;
   transition: background-color 0.2s;
   margin-top: 0.5rem;

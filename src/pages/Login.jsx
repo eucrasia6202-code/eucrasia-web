@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "./Login.css";
+import logoImg from "../assets/optimized/Eucrasia Logo.png";
 import { updateSEO } from "../utils/seo";
 
 const Login = () => {
@@ -88,7 +89,10 @@ const Login = () => {
       {/* Left Panel */}
       <div className="auth-left-panel">
         <div className="auth-left-content">
-          <h1 className="auth-brand">Eucrasia</h1>
+          <h1 className="eu-sr">Eucrasia account</h1>
+          <Link to="/" className="auth-brand" aria-label="Back to Eucrasia home">
+            <img src={logoImg} alt="Eucrasia" width="236" height="144" />
+          </Link>
           <div className="auth-tagline-block">
             <p>Fuel your wellness.</p>
             <p>Premium ayurveda awaits.</p>
@@ -96,7 +100,7 @@ const Login = () => {
           <div className="auth-features">
             <div className="auth-feature-item">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-              <span>Fast & Free Delivery</span>
+              <span>Track your orders</span>
             </div>
             <div className="auth-feature-item">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -104,7 +108,7 @@ const Login = () => {
             </div>
             <div className="auth-feature-item">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="9" r="2"/><circle cx="15" cy="15" r="2"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
-              <span>Exclusive Member Offers</span>
+              <span>Clinical-grade Ayurvedic formulations</span>
             </div>
           </div>
         </div>
@@ -120,14 +124,14 @@ const Login = () => {
               className={!isSignUp ? "auth-toggle-btn active" : "auth-toggle-btn"} 
               onClick={() => { setIsSignUp(false); setError(""); setSuccessMsg(""); }}
             >
-              LOG IN
+              Log in
             </button>
             <button 
               type="button"
               className={isSignUp ? "auth-toggle-btn active" : "auth-toggle-btn"} 
               onClick={() => { setIsSignUp(true); setError(""); setSuccessMsg(""); }}
             >
-              SIGN UP
+              Sign up
             </button>
           </div>
 
@@ -139,7 +143,7 @@ const Login = () => {
           <form className="auth-form" onSubmit={handleEmailAuth}>
             {isSignUp && (
               <div className="auth-field">
-                <label>FULL NAME</label>
+                <label>Full name</label>
                 <div className="auth-input-wrapper">
                   <span className="auth-input-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -157,7 +161,7 @@ const Login = () => {
             )}
 
             <div className="auth-field">
-              <label>EMAIL ADDRESS</label>
+              <label>Email address</label>
               <div className="auth-input-wrapper">
                 <span className="auth-input-icon">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7"/><rect x="3" y="5" width="18" height="14" rx="2" ry="2"/></svg>
@@ -174,7 +178,7 @@ const Login = () => {
             </div>
 
             <div className="auth-field">
-              <label>PASSWORD</label>
+              <label>Password</label>
               <div className="auth-input-wrapper">
                 <span className="auth-input-icon">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -211,12 +215,12 @@ const Login = () => {
             )}
 
             <button type="submit" disabled={loading} className="auth-submit-btn">
-              {loading ? (isSignUp ? "CREATING..." : "LOGGING IN...") : (isSignUp ? "SIGN UP" : "LOG IN")}
+              {loading ? (isSignUp ? "Creating account…" : "Logging in…") : (isSignUp ? "Sign up" : "Log in")}
             </button>
           </form>
 
           <div className="auth-divider">
-            <span>OR</span>
+            <span>or</span>
           </div>
 
           <button type="button" onClick={handleGoogleLogin} disabled={loading} className="auth-google-btn">
