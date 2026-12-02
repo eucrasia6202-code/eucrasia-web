@@ -1,22 +1,47 @@
-.footer {
-  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
-  border-top: 1px solid rgba(226, 232, 240, 0.7);
+.ft {
+  background: var(--eu-mint);
+  border-top: 1px solid var(--eu-line);
+  font-family: var(--eu-ff-text);
+  color: var(--eu-slate);
 }
-
-.footer-link {
-  color: #475569;
-  transition: color 200ms ease;
+.ft-wrap {
+  width: 100%;
+  max-width: calc(var(--eu-wrap) + var(--eu-gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--eu-gutter);
 }
-
-.footer-link:hover {
-  color: #0f766e;
+.ft-main {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2.6fr));
+  gap: clamp(28px, 4vw, 56px);
+  padding-top: clamp(56px, 6vw, 88px);
+  padding-bottom: clamp(48px, 5vw, 72px);
 }
+.ft-logo { height: 52px; width: auto; display: block; }
+.ft-tagline { margin: 18px 0 24px; font-size: 15.5px; line-height: 1.6; max-width: 34ch; }
+.ft-title { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--eu-forest); }
+.ft-title--gap { margin-top: 28px; }
+.ft ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ft a { color: var(--eu-slate); text-decoration: none; font-size: 15px; transition: color 160ms ease; }
+.ft a:hover { color: var(--eu-forest); text-decoration: underline; text-underline-offset: 4px; }
+.ft a.eu-btn { color: #fff; text-decoration: none; }
+.ft-address { font-style: normal; font-size: 15px; line-height: 1.6; margin: 0 0 14px; max-width: 30ch; }
+.ft-contact { gap: 6px; }
+.ft :focus-visible { outline: 2px solid var(--eu-emerald); outline-offset: 3px; border-radius: 4px; }
 
-.footer-link--highlight {
-  color: #059669;
-  font-weight: 700;
+.ft-base { border-top: 1px solid #c8ddd3; }
+.ft-base__inner {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding-top: 20px; padding-bottom: 20px; font-size: 14px;
 }
+.ft-base p { margin: 0; }
+.ft-base ul { display: flex; gap: 24px; }
+.ft-base a { font-size: 14px; }
 
-.footer-link--highlight:hover {
-  color: #047857;
+@media (max-width: 900px) {
+  .ft-main { grid-template-columns: 1fr 1fr; }
+  .ft-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .ft-main { grid-template-columns: 1fr; }
 }

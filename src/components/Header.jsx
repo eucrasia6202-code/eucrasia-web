@@ -18,13 +18,6 @@ const navItems = [
   { label: "Contact",           to: "/contact",           ariaLabel: "Contact Eucrasia - get in touch" },
 ];
 
-/* Arrow icon used inside mobile links */
-const ArrowRight = () => (
-  <svg viewBox="0 0 20 20" className="h-4 w-4 mobile-link-arrow" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M4 10h12M10 4l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
 const Header = () => {
   const [isOpen, setIsOpen]           = useState(false);
   const [isScrolled, setIsScrolled]   = useState(false);
@@ -126,262 +119,186 @@ const Header = () => {
     }
   };
 
+  const userIcon = (
+    <svg viewBox="0 0 24 24" className="hd-svg" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5" strokeLinecap="round" />
+    </svg>
+  );
+  const cartIcon = (
+    <svg viewBox="0 0 24 24" className="hd-svg" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z" strokeLinejoin="round" />
+      <path d="M9 9V6a3 3 0 0 1 6 0v3" strokeLinecap="round" />
+    </svg>
+  );
+
   return (
     <>
-      {/* ─── HEADER ─────────────────────────────────────────── */}
       <header
         role="banner"
-        className={`navbar fixed inset-x-0 top-0 z-[60] ${isScrolled ? "navbar--scrolled" : ""}`}
+        className={`hd ${isScrolled ? "hd--scrolled" : ""}`}
         aria-label="Site header"
       >
-        <div className="flex w-full items-center justify-between px-4 py-2 sm:px-6 lg:max-w-7xl lg:mx-auto">
-          {/* Logo */}
-          <NavLink
-            to="/"
-            className="flex flex-col leading-tight shrink-0"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Eucrasia - Herbal supplements and ayurvedic wellness"
-          >
-            <img src={logoImg} alt="Eucrasia Logo" className="h-11 w-auto object-contain" />
-          </NavLink>
-
-          {/* Desktop Nav */}
-          <nav
-            role="navigation"
-            aria-label="Main navigation"
-            className="hidden items-center gap-4 xl:gap-7 text-sm font-medium text-slate-700 lg:flex"
-          >
-            <ul className="flex items-center gap-3.5 xl:gap-6 list-none m-0 p-0">
-              {navItems.map((item) => (
-                <li key={item.to} className="m-0">
-                  <NavLink
-                    to={item.to}
-                    onMouseEnter={() => prefetchPage(item.to)}
-                    className={({ isActive }) =>
-                      item.isButton
-                        ? `nav-ti-btn ${isActive ? "active" : ""}`
-                        : `nav-link ${isActive ? "active text-emerald-900 font-semibold" : ""}`
-                    }
-                    aria-label={item.ariaLabel}
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Right Actions */}
-          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-            <div className="flex items-center gap-3 sm:gap-4">
-              {/* User icon / dropdown */}
-              {user ? (
-                <div className="relative" ref={userMenuRef}>
-                  <button
-                    type="button"
-                    onClick={() => setUserMenuOpen((v) => !v)}
-                    className="icon-btn"
-                    aria-label="User menu"
-                    aria-expanded={userMenuOpen}
-                    aria-haspopup="true"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5">
-                      <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.3 0-6 2-6 4.5V20h12v-1.5C18 16 15.3 14 12 14Z" />
-                    </svg>
-                  </button>
-                  {userMenuOpen && (
-                    <div className="user-dropdown">
-                      <NavLink 
-                        to="/profile" 
-                        onMouseEnter={() => prefetchPage("/profile")}
-                        onClick={() => setUserMenuOpen(false)} 
-                        className="user-dropdown-item"
-                      >
-                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-                          <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.3 0-6 2-6 4.5V20h12v-1.5C18 16 15.3 14 12 14Z" />
-                        </svg>
-                        Profile
-                      </NavLink>
-                      <NavLink to="/orders" onClick={() => setUserMenuOpen(false)} className="user-dropdown-item">
-                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-                          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2" />
-                        </svg>
-                        Order history
-                      </NavLink>
-                      <button
-                        type="button"
-                        onClick={() => { setUserMenuOpen(false); handleLogout(); }}
-                        className="user-dropdown-item user-dropdown-item--logout"
-                      >
-                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-                          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
-                        </svg>
-                        Logout
-                      </button>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <NavLink to="/login" className="icon-btn" aria-label="Login">
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor">
-                    <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.3 0-6 2-6 4.5V20h12v-1.5C18 16 15.3 14 12 14Z" strokeWidth="1.5" />
-                  </svg>
-                </NavLink>
-              )}
-
-              {/* Cart icon */}
-              <NavLink 
-                to="/cart" 
-                onMouseEnter={() => prefetchPage("/cart")}
-                className="icon-btn relative" 
-                aria-label={`Cart${itemCount > 0 ? `, ${itemCount} items` : ""}`}
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor">
-                  <path d="M6 6h15l-1.5 9H8L6 6Z" strokeWidth="1.5" />
-                  <path d="M9 6l1-3h4l1 3" strokeWidth="1.5" />
-                </svg>
-                {itemCount > 0 && (
-                  <span className="badge absolute -right-1 -top-1">{itemCount}</span>
-                )}
-              </NavLink>
+        <div className="hd-util" aria-hidden={isScrolled}>
+          <div className="hd-wrap hd-util__inner">
+            <p className="hd-util__text">Clinical-grade Ayurvedic formulations, trusted by physicians</p>
+            <div className="hd-util__links">
+              <a href="tel:+919392485250" tabIndex={isScrolled ? -1 : 0}>+91 93924 85250</a>
+              <a href="mailto:care@eucrasia.com" tabIndex={isScrolled ? -1 : 0}>care@eucrasia.com</a>
+              <NavLink to="/doctors" tabIndex={isScrolled ? -1 : 0}>For doctors</NavLink>
             </div>
-
-            {/* Mobile Toggle */}
-            <button
-              ref={menuToggleRef}
-              type="button"
-              className="menu-toggle flex items-center justify-center rounded-full lg:hidden"
-              onClick={() => setIsOpen((v) => !v)}
-              aria-expanded={isOpen}
-              aria-controls="mobile-nav"
-              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-            >
-              {isOpen ? (
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 8h16M4 16h16" />
-                </svg>
-              )}
-            </button>
           </div>
         </div>
-      </header>
 
-      {/* ─── MOBILE OVERLAY ─────────────────────────────────── */}
-      <div
-        className={`mobile-overlay ${isOpen ? "open" : ""}`}
-        onClick={() => setIsOpen(false)}
-        role="presentation"
-        aria-hidden="true"
-      />
+        <div className="hd-bar">
+          <div className="hd-wrap hd-bar__inner">
+            <NavLink
+              to="/"
+              className="hd-logo"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              aria-label="Eucrasia - Herbal supplements and ayurvedic wellness"
+            >
+              <img src={logoImg} alt="Eucrasia" width="236" height="144" />
+            </NavLink>
 
-      {/* ─── MOBILE DRAWER ──────────────────────────────────── */}
-      <aside
-        ref={mobileNavRef}
-        id="mobile-nav"
-        className={`mobile-drawer ${isOpen ? "open" : ""}`}
-        aria-label="Mobile navigation"
-        aria-hidden={!isOpen}
-      >
-        <div className="mobile-menu-panel">
-          <div className="mobile-menu-inner">
-
-            {/* Drawer header */}
-            <div className="drawer-header">
-              <div>
-                <img src={logoImg} alt="Eucrasia Logo" className="h-9 w-auto object-contain brightness-0 invert" />
-                <p className="drawer-tagline">Rooted in Nature</p>
-              </div>
-              <button
-                type="button"
-                className="close-btn"
-                onClick={() => setIsOpen(false)}
-                aria-label="Close navigation menu"
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor">
-                  <path d="M6 6l12 12M18 6l-12 12" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Nav section */}
-            <p className="nav-section-label">Navigate</p>
-
-            <nav aria-label="Mobile navigation links">
-              <ul className="mobile-nav-list">
-                {navItems.map((item, i) => (
-                  <li key={item.to} className="mobile-nav-item">
+            <nav aria-label="Main navigation" className="hd-nav">
+              <ul>
+                {navItems.map((item) => (
+                  <li key={item.to}>
                     <NavLink
                       to={item.to}
+                      end={item.to === "/"}
                       onMouseEnter={() => prefetchPage(item.to)}
-                      onClick={() => setIsOpen(false)}
-                      className={({ isActive }) => `mobile-link ${isActive ? "active" : ""}`}
+                      className={({ isActive }) =>
+                        `hd-nav__link${item.isButton ? " hd-nav__link--pill" : ""}${isActive ? " is-active" : ""}`
+                      }
                       aria-label={item.ariaLabel}
                     >
-                      <span className="mobile-link-num">0{i + 1}</span>
                       {item.label}
-                      <ArrowRight />
                     </NavLink>
                   </li>
                 ))}
               </ul>
             </nav>
 
-            {/* Bottom action zone */}
-            <div className="mobile-actions">
-              <p className="mobile-action-label">Quick Access</p>
-
-              {/* Cart — hero CTA */}
-              <NavLink
-                to="/cart"
-                onClick={() => setIsOpen(false)}
-                className="mobile-cart-btn"
-                aria-label={`Cart${itemCount > 0 ? `, ${itemCount} items` : ""}`}
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor">
-                  <path d="M6 6h15l-1.5 9H8L6 6Z M9 6l1-3h4l1 3" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                View Cart
-                {itemCount > 0 && (
-                  <span className="mobile-cart-count">{itemCount}</span>
-                )}
-              </NavLink>
-
-              {/* Auth */}
+            <div className="hd-actions">
               {user ? (
-                <>
-                  <NavLink to="/profile" className="mobile-profile-link" onClick={() => setIsOpen(false)}>
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-                      <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.3 0-6 2-6 4.5V20h12v-1.5C18 16 15.3 14 12 14Z" />
-                    </svg>
-                    My Profile
-                  </NavLink>
-                  <NavLink to="/orders" className="mobile-profile-link" onClick={() => setIsOpen(false)}>
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-                      <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2" />
-                    </svg>
-                    Order History
-                  </NavLink>
-                  <button className="mobile-secondary mobile-secondary--danger" onClick={handleLogout}>
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
-                    </svg>
-                    Logout
+                <div className="hd-user" ref={userMenuRef}>
+                  <button
+                    type="button"
+                    onClick={() => setUserMenuOpen((v) => !v)}
+                    className="hd-icon"
+                    aria-label="Account menu"
+                    aria-expanded={userMenuOpen}
+                    aria-haspopup="true"
+                  >
+                    {userIcon}
                   </button>
-                </>
+                  {userMenuOpen && (
+                    <div className="hd-menu" role="menu">
+                      <NavLink to="/profile" role="menuitem" onMouseEnter={() => prefetchPage("/profile")} onClick={() => setUserMenuOpen(false)} className="hd-menu__item">
+                        Profile
+                      </NavLink>
+                      <NavLink to="/orders" role="menuitem" onClick={() => setUserMenuOpen(false)} className="hd-menu__item">
+                        Order history
+                      </NavLink>
+                      <button type="button" role="menuitem" onClick={() => { setUserMenuOpen(false); handleLogout(); }} className="hd-menu__item hd-menu__item--danger">
+                        Log out
+                      </button>
+                    </div>
+                  )}
+                </div>
               ) : (
-                <NavLink to="/login" className="mobile-secondary" onClick={() => setIsOpen(false)}>
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.3 0-6 2-6 4.5V20h12v-1.5C18 16 15.3 14 12 14Z" />
-                  </svg>
-                  Login / Sign Up
+                <NavLink to="/login" className="hd-icon" aria-label="Log in" onMouseEnter={() => prefetchPage("/login")}>
+                  {userIcon}
                 </NavLink>
               )}
-            </div>
 
+              <NavLink
+                to="/cart"
+                onMouseEnter={() => prefetchPage("/cart")}
+                className="hd-icon"
+                aria-label={`Cart${itemCount > 0 ? `, ${itemCount} items` : ""}`}
+              >
+                {cartIcon}
+                {itemCount > 0 && <span className="hd-count" aria-hidden="true">{itemCount}</span>}
+              </NavLink>
+
+              <NavLink to="/combo-packs" className="hd-shop" onMouseEnter={() => prefetchPage("/combo-packs")}>
+                Shop
+              </NavLink>
+
+              <button
+                ref={menuToggleRef}
+                type="button"
+                className="hd-toggle"
+                onClick={() => setIsOpen((v) => !v)}
+                aria-expanded={isOpen}
+                aria-controls="mobile-nav"
+                aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+              >
+                <span className={`hd-burger${isOpen ? " is-open" : ""}`} aria-hidden="true"><span /><span /></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className={`hd-overlay ${isOpen ? "open" : ""}`} onClick={() => setIsOpen(false)} role="presentation" aria-hidden="true" />
+
+      <aside
+        ref={mobileNavRef}
+        id="mobile-nav"
+        className={`hd-drawer ${isOpen ? "open" : ""}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!isOpen}
+      >
+        <div className="hd-drawer__top">
+          <img src={logoImg} alt="Eucrasia" className="hd-drawer__logo" width="236" height="144" />
+          <button type="button" className="hd-icon" onClick={() => setIsOpen(false)} aria-label="Close navigation menu">
+            <svg viewBox="0 0 24 24" className="hd-svg" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Mobile navigation links" className="hd-drawer__nav">
+          <ul>
+            {navItems.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  end={item.to === "/"}
+                  onMouseEnter={() => prefetchPage(item.to)}
+                  onClick={() => setIsOpen(false)}
+                  className={({ isActive }) => `hd-drawer__link${isActive ? " is-active" : ""}`}
+                  aria-label={item.ariaLabel}
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="hd-drawer__foot">
+          <NavLink to="/cart" onClick={() => setIsOpen(false)} className="eu-btn eu-btn--solid eu-btn--block">
+            View cart{itemCount > 0 ? ` (${itemCount})` : ""}
+          </NavLink>
+          {user ? (
+            <div className="hd-drawer__account">
+              <NavLink to="/profile" onClick={() => setIsOpen(false)}>My profile</NavLink>
+              <NavLink to="/orders" onClick={() => setIsOpen(false)}>Order history</NavLink>
+              <button type="button" onClick={handleLogout}>Log out</button>
+            </div>
+          ) : (
+            <NavLink to="/login" onClick={() => setIsOpen(false)} className="eu-btn eu-btn--line eu-btn--block">
+              Log in / Sign up
+            </NavLink>
+          )}
+          <div className="hd-drawer__contact">
+            <a href="tel:+919392485250">+91 93924 85250</a>
+            <a href="mailto:care@eucrasia.com">care@eucrasia.com</a>
           </div>
         </div>
       </aside>
