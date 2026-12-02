@@ -5,8 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import joditHero from "../../assets/optimized/jodit-hero.webp";
 import fitobacProduct from "../../assets/optimized/1.png";
 import fitobacLife from "../../assets/optimized/2.png";
-import hepoProduct from "../../assets/optimized/4.png";
-import hepoLife from "../../assets/optimized/3.png";
+import hepoHero from "../../assets/optimized/hepo-hero.webp";
 import stressProduct from "../../assets/optimized/stressdip.png";
 import stressLife from "../../assets/optimized/exb.png";
 
@@ -38,11 +37,14 @@ const SLIDES = [
   {
     id: "hepo",
     product: "Hepo-TS",
-    area: "Liver",
-    headline: "From Distress/Stress to De-stress",
-    line: "Ayurvedic Products designed to provide maximum clinical outcomes",
-    productImage: hepoProduct,
-    lifeImage: hepoLife,
+    area: "Liver Care",
+    tab: "Liver",
+    headline: "Ayurvedic Support for Healthy Liver Function",
+    line: "Hepo-TS helps maintain liver health and supports detoxification and overall metabolic balance.",
+    note: "Ayurvedic Products designed to provide maximum clinical outcomes",
+    wideImage: hepoHero,
+    wideAlt: "Hepo-TS Caplets packs with Ayurvedic herbs and amla, beside an illustrated liver",
+    badges: ["Ayurvedic formulation", "Clinically oriented", "Trusted by physicians"],
     to: "/doctors/hepo-ts-caplets",
   },
   {
