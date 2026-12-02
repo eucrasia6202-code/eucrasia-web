@@ -7,7 +7,8 @@ import { CheckIcon } from "../../components/Icons";
 /* Gallery: main image + thumbnails, arrow-key friendly */
 export const ProductGallery = ({ images, title }) => {
   const [active, setActive] = useState(0);
-  useEffect(() => { setActive(0); }, [images.join("|")]);
+  const [ratio, setRatio] = useState(null);
+  useEffect(() => { setActive(0); setRatio(null); }, [images.join("|")]);
   const count = images.length;
   const go = (d) => setActive((i) => (i + d + count) % count);
 
@@ -15,6 +16,7 @@ export const ProductGallery = ({ images, title }) => {
     <div className="pp-gallery">
       <div
         className="pp-gallery__main"
+        style={ratio ? { aspectRatio: ratio } : undefined}
         tabIndex={count > 1 ? 0 : -1}
         aria-label={count > 1 ? `${title} photos, use arrow keys to browse` : undefined}
         onKeyDown={(e) => {
@@ -27,6 +29,13 @@ export const ProductGallery = ({ images, title }) => {
           src={getOptimizedImageUrl(images[active], "detail")}
           alt={`${title}${count > 1 ? ` — photo ${active + 1} of ${count}` : ""}`}
           decoding="async"
+          onLoad={(e) => {
+            if (active !== 0 || ratio) return;
+            const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+            const r = w && h ? w / h : 0;
+            // match the first photo's shape, within sensible limits
+            if (r >= 1 && r <= 1.8) setRatio(`${w} / ${h}`);
+          }}
         />
         {count > 1 && (
           <>

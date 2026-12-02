@@ -1,9 +1,9 @@
 import stress1 from '../assets/optimized/stressD1.JPG';
 import stress2 from '../assets/optimized/stressD2.JPG';
 import stress3 from '../assets/optimized/stressD3.JPG';
+import stressCombo from '../assets/optimized/stressdip-combo.jpg';
 import stressCaplets from '../assets/optimized/stressdip-caplets.jpg';
-import stressGelTube from '../assets/optimized/stressdip-gel-tube.jpg';
-import stressGelBox from '../assets/optimized/stressdip-gel-box.jpg';
+import stressGel from '../assets/optimized/stressdip-gel.jpg';
 import carousel1 from '../assets/optimized/carousel1.webp';
 import carousel2 from '../assets/optimized/carousel2.webp';
 
@@ -14,8 +14,8 @@ export const kits = [
     subtitle: "(Caplets & Gel)",
     category: "Stress & Anxiety",
     price: "₹2,800",
-    image: stressCaplets,
-    carouselImages: [stressCaplets, stressGelTube, stressGelBox],
+    image: stressCombo,
+    carouselImages: [stressCombo, stressCaplets, stressGel],
     // Photos shipped with the site take priority over the images stored in
     // the database for this product (set Dec 2026). Remove this flag to go
     // back to managing StressDIP photos from the admin panel.
