@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Made Avenue";
+  src: url("./assets/fonts/made-avenue-personal-use/MADEAvenuePERSONALUSE-Regular.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --ff-display: "Made Avenue", Georgia, "Times New Roman", Times, serif;
+    --ff-sans: "Outfit", "Inter", sans-serif;
+    --ff-body: "Outfit", "Inter", sans-serif;
+    
+    font-family: var(--ff-body);
+    line-height: 1.5;
+    font-weight: 400;
+    font-size: clamp(16px, 2vw + 1rem, 20px);
+    color: #0f172a;
+    background-color: #ffffff;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: var(--ff-body);
+    position: relative; /* Required for framer-motion useScroll/useInView scroll offset calculation */
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  /* Global focus outline for accessibility (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 2px solid #047857;
+    outline-offset: 2px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [tabindex="0"]:focus-visible {
+    outline: 2px solid #047857;
+    outline-offset: 2px;
+  }
+
+  .font-serif {
+    font-family: var(--ff-display) !important;
+  }
+
+  .font-sans, .font-ui {
+    font-family: var(--ff-sans) !important;
+  }
+}

@@ -1,0 +1,140 @@
+.reviews-page {
+  min-height: 100vh;
+}
+
+.reviews-section {
+  padding-top: 64px;
+  padding-bottom: 80px;
+}
+
+.reviews-loading {
+  text-align: center;
+  padding: 60px 24px;
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+.reviews-empty {
+  text-align: center;
+  padding: 60px 24px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+}
+
+.reviews-empty p {
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.reviews-empty-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  background: #059669;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.reviews-empty-cta:hover {
+  background: #047857;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 28px;
+}
+
+.reviews-testimonial-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #d1fae5;
+  border-left: 4px solid #059669;
+  border-radius: 16px;
+  padding: 32px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(5, 150, 105, 0.08);
+  transition: box-shadow 0.3s ease, transform 0.25s ease, border-color 0.3s ease;
+}
+
+.reviews-testimonial-card:hover {
+  box-shadow: 0 16px 48px rgba(5, 150, 105, 0.15);
+  transform: translateY(-4px);
+  border-left-color: #047857;
+}
+
+.reviews-quote-mark {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  font-size: 5rem;
+  line-height: 1;
+  color: #d1fae5;
+  font-family: Georgia, serif;
+  pointer-events: none;
+  user-select: none;
+}
+
+.reviews-testimonial-text {
+  font-size: 1rem;
+  color: #334155;
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.reviews-stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.reviews-author {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reviews-tablet {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #059669;
+  background: #ecfdf5;
+  padding: 4px 10px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.reviews-cta-wrap {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.reviews-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  background: #059669;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reviews-cta:hover {
+  background: #047857;
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.3);
+}

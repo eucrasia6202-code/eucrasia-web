@@ -1,0 +1,22 @@
+.footer {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  border-top: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.footer-link {
+  color: #475569;
+  transition: color 200ms ease;
+}
+
+.footer-link:hover {
+  color: #0f766e;
+}
+
+.footer-link--highlight {
+  color: #059669;
+  font-weight: 700;
+}
+
+.footer-link--highlight:hover {
+  color: #047857;
+}

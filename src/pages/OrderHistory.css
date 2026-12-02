@@ -1,0 +1,29 @@
+.order-history-page {
+  min-height: 80vh;
+  background-color: #fafafa;
+}
+
+.order-history-section {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.order-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+}
+
+.order-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.1);
+  border-color: #cbd5e1;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}

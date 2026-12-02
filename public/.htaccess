@@ -1,0 +1,41 @@
+<IfModule mod_negotiation.c>
+  Options -MultiViews
+</IfModule>
+
+# Ensure Directory Index is set and SymLinks are followed
+DirectoryIndex index.html
+Options +FollowSymLinks
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Prevent infinite rewrite loops for index.html
+  RewriteRule ^index\.html$ - [L]
+
+  # Handle SPA Routing
+  # If the requested resource is not a file and not a directory, 
+  # internally redirect to index.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Fallback 404 handler for SPA routing on Apache
+ErrorDocument 404 /index.html
+
+<IfModule mod_mime.c>
+  AddType application/javascript .js
+  AddType application/javascript .mjs
+  AddType application/xml .xml
+</IfModule>
+
+# Cache static assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

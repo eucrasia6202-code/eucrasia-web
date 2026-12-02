@@ -1,0 +1,23 @@
+.contact-input {
+  border-radius: 9999px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  background: #fff;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-input:focus {
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.contact-input::placeholder {
+  color: rgba(100, 116, 139, 0.8);
+}
+
+.contact-input--textarea {
+  border-radius: 18px;
+}

@@ -1,0 +1,55 @@
+.kits-page {
+  background: #ffffff;
+}
+
+.kit-card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.kit-action-btn {
+  flex: 1;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.kit-btn-details {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+}
+
+.kit-btn-details:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+.kit-btn-cart {
+  background: #059669;
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+}
+
+.kit-btn-cart:hover:not(:disabled) {
+  background: #047857;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+}
+
+.kit-btn-cart:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+}

@@ -1,0 +1,20 @@
+.profile-page {
+  min-height: 60vh;
+}
+
+.profile-section {
+  padding-top: 6rem;
+}
+
+.profile-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+}
+
+.profile-value {
+  font-size: 1rem;
+  color: #0f172a;
+}

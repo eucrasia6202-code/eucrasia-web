@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Server
+server/node_modules/
+
+# Build archives / editor temp files
+*.zip
+*.timestamp-*.mjs
+*.docx
