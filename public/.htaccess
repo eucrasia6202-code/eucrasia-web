@@ -39,3 +39,9 @@ ErrorDocument 404 /index.html
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
 </IfModule>
+
+# Keep preview.eucrasia.in out of search engines (no effect on eucrasia.in)
+<IfModule mod_headers.c>
+  SetEnvIf Host "^preview\." IS_PREVIEW
+  Header set X-Robots-Tag "noindex, nofollow" env=IS_PREVIEW
+</IfModule>
