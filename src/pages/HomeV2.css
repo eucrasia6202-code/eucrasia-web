@@ -249,6 +249,27 @@
 }
 .hm-hero__wide img { width: 100%; height: 100%; object-fit: cover; object-position: 40% center; }
 
+/* Banner slides (Option A): photo behind, white-to-clear gradient from the left */
+.hm-hero__stage { position: relative; isolation: isolate; padding-top: clamp(32px, 4vw, 64px); }
+.hm-hero { padding-top: 0 !important; }
+.hm-hero__grid { min-height: clamp(520px, 42vw, 640px); }
+.hm-hero__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.hm-hero__bg img {
+  position: absolute; right: 0; top: 0;
+  height: 100%; width: auto; max-width: none;
+}
+.hm-hero__bg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0) 72%, #fff 100%),
+    linear-gradient(90deg, #fff 0%, #fff 36%, rgba(236,253,245,.92) 46%, rgba(236,253,245,.55) 56%, rgba(236,253,245,0) 68%);
+}
+.hm-hero__stage.is-banner .hm-hero__media { visibility: hidden; }
+.hm-hero__badges { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14.5px; font-weight: 500; color: var(--forest); }
+.hm-hero__badges li { display: inline-flex; align-items: center; gap: 8px; }
+.hm-hero__badges li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
+
+
 .hm-hero__rail {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -699,6 +720,8 @@
 @media (max-width: 900px) {
   .hm { font-size: 16.5px; }
   .hm-hero__grid { grid-template-columns: 1fr; min-height: 0; gap: 28px; }
+  .hm-hero__bg { display: none; }
+  .hm-hero__stage.is-banner .hm-hero__media { visibility: visible; }
   .hm-hero__copy { padding: 8px 0 0; }
   .hm-hero__frame { max-height: none; }
   .hm-hero__frame--life { transform: translateY(24px); }

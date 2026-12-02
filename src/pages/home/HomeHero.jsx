@@ -22,6 +22,7 @@ const SLIDES = [
     note: "Joy of relief from the start (as reported by 70 to 80% patients)",
     wideImage: joditHero,
     wideAlt: "Jodit Caplets packs with Ayurvedic herbs, beside an illustrated knee joint",
+    badges: ["Ayurvedic formulation", "Clinically oriented", "Trusted by physicians"],
     to: "/doctors/jodit-caplets",
   },
   {
@@ -87,6 +88,14 @@ const HomeHero = () => {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
+      <div className={`hm-hero__stage${slide.wideImage ? " is-banner" : ""}`}>
+      <AnimatePresence>
+        {slide.wideImage && (
+          <motion.div key={`bg-${slide.id}`} className="hm-hero__bg" aria-hidden="true" {...fade}>
+            <img src={slide.wideImage} alt="" width="1174" height="887" />
+          </motion.div>
+        )}
+      </AnimatePresence>
       <div className="hm-wrap hm-hero__grid">
         <div className="hm-hero__copy">
           <AnimatePresence mode="wait">
@@ -102,6 +111,11 @@ const HomeHero = () => {
             <Link to="/combo-packs" className="hm-btn hm-btn--solid">Shop combo packs</Link>
             <Link to="/doctors" className="hm-btn hm-btn--line">D2D range for doctors</Link>
           </div>
+          {slide.badges && (
+            <ul className="hm-hero__badges">
+              {slide.badges.map((b) => <li key={b}>{b}</li>)}
+            </ul>
+          )}
           <Link to={slide.to} className="hm-hero__product-link">
             See {slide.product} details
           </Link>
@@ -131,6 +145,8 @@ const HomeHero = () => {
             )}
           </AnimatePresence>
         </div>
+      </div>
+
       </div>
 
       <div className="hm-wrap">
