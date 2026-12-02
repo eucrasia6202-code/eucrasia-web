@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
-import joditProduct from "../../assets/optimized/bone.png";
-import joditLife from "../../assets/optimized/gf.png";
+import joditHero from "../../assets/optimized/jodit-hero.webp";
 import fitobacProduct from "../../assets/optimized/1.png";
 import fitobacLife from "../../assets/optimized/2.png";
 import hepoProduct from "../../assets/optimized/4.png";
@@ -16,12 +15,13 @@ const SLIDES = [
   {
     id: "jodit",
     product: "Jodit",
-    area: "Bone & Joint",
-    headline: "EUCRASIA\u00a0- Ayurveda Redesigned",
-    line: "Joy of relief from the start",
-    note: "(As reported by 70 to 80% patients)",
-    productImage: joditProduct,
-    lifeImage: joditLife,
+    area: "Bone & Joint Care",
+    tab: "Bone & Joint",
+    headline: "Ayurveda Redesigned for Bone & Joint Health",
+    line: "Jodit helps reduce pain and stiffness and supports better mobility.",
+    note: "Joy of relief from the start (as reported by 70 to 80% patients)",
+    wideImage: joditHero,
+    wideAlt: "Jodit Caplets packs with Ayurvedic herbs, beside an illustrated knee joint",
     to: "/doctors/jodit-caplets",
   },
   {
@@ -109,6 +109,11 @@ const HomeHero = () => {
 
         <div className="hm-hero__media">
           <AnimatePresence mode="wait">
+            {slide.wideImage ? (
+              <motion.figure key={slide.id} className="hm-hero__wide" {...fade}>
+                <img src={slide.wideImage} alt={slide.wideAlt} width="1174" height="887" fetchpriority={index === 0 ? "high" : "auto"} />
+              </motion.figure>
+            ) : (
             <motion.div key={slide.id} className="hm-hero__pair" {...fade}>
               <figure className="hm-hero__frame hm-hero__frame--product">
                 <img src={slide.productImage} alt={`${slide.product} pack`} width="1200" height="1490" fetchpriority={index === 0 ? "high" : "auto"} />
@@ -123,6 +128,7 @@ const HomeHero = () => {
                 />
               </figure>
             </motion.div>
+            )}
           </AnimatePresence>
         </div>
       </div>
@@ -148,7 +154,7 @@ const HomeHero = () => {
                 )}
               </span>
               <span className="hm-hero__tab-name">{s.product}</span>
-              <span className="hm-hero__tab-area">{s.area}</span>
+              <span className="hm-hero__tab-area">{s.tab || s.area}</span>
             </button>
           ))}
         </div>
