@@ -6,8 +6,8 @@ import joditHero from "../../assets/optimized/jodit-hero.webp";
 import fitobacProduct from "../../assets/optimized/1.png";
 import fitobacLife from "../../assets/optimized/2.png";
 import hepoHero from "../../assets/optimized/hepo-hero.webp";
-import stressProduct from "../../assets/optimized/stressdip.png";
-import stressLife from "../../assets/optimized/exb.png";
+import stressHero from "../../assets/optimized/stressdip-hero.webp";
+import varicasiaHero from "../../assets/optimized/varicasia-hero.webp";
 
 // Copy is unchanged from the previous hero carousel.
 const SLIDES = [
@@ -51,12 +51,31 @@ const SLIDES = [
     id: "stressdip",
     product: "StressDIP",
     area: "Stress & Anxiety",
-    headline: "From Anxious to Exuberance",
-    line: "Delivering an Assurance and Beyond",
-    productImage: stressProduct,
-    lifeImage: stressLife,
-    lifePosition: "center top",
+    tab: "Stress & Anxiety",
+    headline: "When stress levels rise, choose a calmer routine",
+    line: "StressDIP Caplets + Gel work together to calm stress, ease anxiety and support restful sleep.",
+    note: "Combo pack: StressDIP Caplets and StressDIP Gel",
+    wideImage: stressHero,
+    wideRatio: "971 / 864",
+    wideAlt: "StressDIP Caplets pack and StressDIP Gel tube on stone with lavender",
+    badges: ["Caplets + topical gel", "Ayurvedic formulation", "Order online"],
+    linkText: "View StressDIP Combo Pack",
     to: "/product/stressdip-kit",
+  },
+  {
+    id: "varicasia",
+    product: "Varicasia",
+    area: "Varicose Veins",
+    tab: "Vascular",
+    headline: "For varicose veins & chronic venous insufficiency",
+    line: "Varicasia Caplets + Gel work together to strengthen veins, improve circulation and ease leg pain and swelling.",
+    note: "30-day caplets pack and topical gel",
+    wideImage: varicasiaHero,
+    wideRatio: "971 / 864",
+    wideAlt: "Varicasia Caplets pack and Varicasia Gel tube on stone with lavender",
+    badges: ["Caplets + topical gel", "Ayurvedic formulation", "Order online"],
+    linkText: "View Varicasia Combo Pack",
+    to: "/product/varicasia-combo-pack",
   },
 ];
 
@@ -119,14 +138,14 @@ const HomeHero = () => {
             </ul>
           )}
           <Link to={slide.to} className="hm-hero__product-link">
-            See {slide.product} details
+            {slide.linkText || `See ${slide.product} details`}
           </Link>
         </div>
 
         <div className="hm-hero__media">
           <AnimatePresence mode="wait">
             {slide.wideImage ? (
-              <motion.figure key={slide.id} className="hm-hero__wide" {...fade}>
+              <motion.figure key={slide.id} className="hm-hero__wide" style={slide.wideRatio ? { aspectRatio: slide.wideRatio } : undefined} {...fade}>
                 <img src={slide.wideImage} alt={slide.wideAlt} width="1174" height="887" fetchpriority={index === 0 ? "high" : "auto"} />
               </motion.figure>
             ) : (
