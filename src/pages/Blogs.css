@@ -1,40 +1,79 @@
-.blogs-page .card-base img {
-  transition: transform 0.4s ease;
-}
+/* Blogs + blog post — tokens from styles/eu-ui.css */
+.bl-intro { padding-bottom: clamp(32px, 4vw, 56px); }
+.bl-title { max-width: 20ch; }
+.bl-lead { max-width: 60ch; }
 
-.blogs-page .card-base:hover img {
-  transform: scale(1.03);
-}
+.bl-list { padding-bottom: var(--eu-sec-y); }
+.bl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 10px; font-size: 14px; color: var(--eu-slate); }
+.bl-tag { color: var(--eu-teal); font-weight: 500; }
 
-/* FAQ Accordion */
-.blogs-faq-item {
-  transition: box-shadow 0.2s ease;
+.bl-feature {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center;
+  padding-bottom: clamp(48px, 6vw, 80px); margin-bottom: clamp(48px, 6vw, 80px); border-bottom: 1px solid var(--eu-line);
 }
+.bl-feature__img { display: block; aspect-ratio: 16 / 10; border-radius: var(--eu-radius); overflow: hidden; background: var(--eu-mint); }
+.bl-feature__img img { width: 100%; height: 100%; object-fit: cover; }
+.bl-feature__title { margin: 0 0 14px; font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; }
+.bl-feature__title a { color: var(--eu-forest); text-decoration: none; }
+.bl-feature__title a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
-.blogs-faq-item:hover {
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-}
+.bl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 3vw, 48px) clamp(20px, 2.4vw, 32px); }
+.bl-card__link { display: grid; gap: 2px; text-decoration: none; color: inherit; }
+.bl-card__img { display: block; aspect-ratio: 3 / 2; border-radius: var(--eu-radius); overflow: hidden; background: var(--eu-mint); margin-bottom: 16px; }
+.bl-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
+.bl-card__link:hover .bl-card__img img { transform: scale(1.03); }
+.bl-card__title { font-size: 20px; font-weight: 600; line-height: 1.25; color: var(--eu-forest); letter-spacing: -0.01em; margin-bottom: 6px; }
+.bl-card__link:hover .bl-card__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.bl-card__excerpt { font-size: 15px; line-height: 1.55; color: var(--eu-slate); }
 
-.blogs-faq-question {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.2s ease;
-}
+.bl-pager { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: clamp(40px, 5vw, 64px); font-size: 15px; color: var(--eu-slate); }
+.bl-pager .eu-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.bl-empty { text-align: center; margin: 40px auto; }
+.bl-skel { aspect-ratio: 3 / 2; border-radius: var(--eu-radius); background: linear-gradient(90deg, #eef3f0 25%, #f7faf8 50%, #eef3f0 75%); background-size: 200% 100%; animation: bl-shimmer 1.4s infinite; }
+.bl-skel--line { aspect-ratio: auto; height: 14px; width: 30%; margin: 40px 0 16px; }
+.bl-skel--title { aspect-ratio: auto; height: 44px; width: 80%; margin-bottom: 24px; }
+@keyframes bl-shimmer { to { background-position: -200% 0; } }
+.bl-cta-line { border-color: rgba(255,255,255,0.5); color: #fff; }
+.bl-cta-line:hover { background: #fff; color: var(--eu-forest); border-color: #fff; }
 
-.blogs-faq-question:hover {
-  background: rgba(16, 185, 129, 0.04);
+/* article */
+.bl-article { max-width: calc(760px + var(--eu-gutter) * 2); padding-top: clamp(24px, 3vw, 40px); padding-bottom: var(--eu-sec-y); }
+.bl-article__head { margin: clamp(16px, 3vw, 32px) 0 clamp(28px, 3vw, 40px); }
+.bl-article__title {
+  font-family: var(--eu-ff-disp); font-weight: 600;
+  font-size: clamp(34px, 4vw, 54px); line-height: 1.08; letter-spacing: -0.01em;
+  color: var(--eu-forest); margin: 0 0 18px; text-wrap: balance;
 }
+.bl-article__dek { max-width: none; }
+.bl-article__img { aspect-ratio: 16 / 9; margin: 0 0 clamp(32px, 4vw, 48px); }
+.bl-article__foot { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: clamp(40px, 5vw, 64px); padding-top: 28px; border-top: 1px solid var(--eu-line); }
 
-.blogs-faq-icon--open {
-  transform: rotate(180deg);
-}
+/* long-form text (blog content, legal pages) */
+.eu-prose { font-size: 18px; line-height: 1.75; color: #1e293b; }
+.eu-prose > * + * { margin-top: 1.1em; }
+.eu-prose h2 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; color: var(--eu-forest); margin-top: 1.8em; }
+.eu-prose h3 { font-size: 22px; font-weight: 600; line-height: 1.3; color: var(--eu-forest); margin-top: 1.6em; }
+.eu-prose h4 { font-size: 18px; font-weight: 600; color: var(--eu-forest); margin-top: 1.4em; }
+.eu-prose p { margin-bottom: 0; }
+.eu-prose a { color: var(--eu-emerald); text-decoration: underline; text-underline-offset: 3px; }
+.eu-prose ul, .eu-prose ol { padding-left: 1.3em; }
+.eu-prose ul { list-style: disc; }
+.eu-prose ol { list-style: decimal; }
+.eu-prose li + li { margin-top: 0.4em; }
+.eu-prose li::marker { color: var(--eu-brass); }
+.eu-prose blockquote { margin-left: 0; padding-left: 20px; border-left: 3px solid var(--eu-brass); color: var(--eu-forest); font-size: 20px; }
+.eu-prose img { border-radius: var(--eu-radius); height: auto; }
+.eu-prose strong { color: var(--eu-ink); font-weight: 600; }
+.eu-prose table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.eu-prose th, .eu-prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--eu-line); }
+.eu-prose div > * + * { margin-top: 1.1em; }
 
-.blogs-faq-answer {
-  max-height: 0;
+@media (max-width: 900px) {
+  .bl-feature { grid-template-columns: 1fr; }
+  .bl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.blogs-faq-answer--open {
-  max-height: 400px;
+@media (max-width: 600px) {
+  .bl-grid { grid-template-columns: 1fr; }
+  .eu-prose { font-size: 17px; }
 }
+@media (prefers-reduced-motion: reduce) { .bl-skel { animation: none; } }

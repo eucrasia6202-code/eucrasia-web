@@ -1,16 +1,17 @@
 .ti-page {
-  --ti-forest: #1a3a2e;
-  --ti-emerald: #3d9970;
-  --ti-emerald-dark: #2d7a57;
-  --ti-emerald-soft: rgba(61, 153, 112, 0.08);
-  --ti-ink: #0f1a14;
-  --ti-body: #3b4d44;
-  --ti-muted: #7f9589;
-  --ti-line: #e3e9e5;
-  --ti-bg: #faf8f4;
+  /* remapped to the shared Eucrasia tokens (styles/eu-ui.css) */
+  --ti-forest: var(--eu-forest);
+  --ti-emerald: var(--eu-emerald);
+  --ti-emerald-dark: var(--eu-emerald-hi);
+  --ti-emerald-soft: rgba(4, 120, 87, 0.08);
+  --ti-ink: var(--eu-ink);
+  --ti-body: #334155;
+  --ti-muted: var(--eu-slate);
+  --ti-line: var(--eu-line);
+  --ti-bg: #ffffff;
   --ti-card: #ffffff;
-  --ti-display: 'Made Avenue', Georgia, serif;
-  --ti-sans: 'Outfit', -apple-system, sans-serif;
+  --ti-display: var(--eu-ff-text);
+  --ti-sans: var(--eu-ff-text);
 
   min-height: 100vh;
   background: var(--ti-bg);
@@ -37,7 +38,7 @@
 /* Breadcrumb */
 .ti-crumbs {
   border-bottom: 1px solid var(--ti-line);
-  background: rgba(250, 248, 244, 0.9);
+  background: rgba(255, 255, 255, 0.95);
 }
 .ti-crumbs-inner {
   display: flex;
@@ -265,8 +266,7 @@
   font-size: 0.97rem;
   line-height: 1.8;
   color: var(--ti-body);
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
 }
 .ti-prose p:last-child { margin-bottom: 0; }
 .ti-lead {
@@ -539,3 +539,7 @@
   }
   .ti-cards { display: block; }
 }
+
+/* tidy: sentence case + readable headings */
+.ti-page h1, .ti-page h2, .ti-page h3 { text-transform: none; letter-spacing: -0.015em; }
+.ti-page h1 { font-weight: 600; }

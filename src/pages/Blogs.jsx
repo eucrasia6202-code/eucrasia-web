@@ -1,11 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRightIcon } from "../components/Icons";
 import { usePaginatedFetch } from "../hooks/usePaginatedFetch";
 import { getOptimizedImageUrl } from "../utils/imageUrl";
-import ParallaxSection from "../components/ParallaxSection";
-import Reveal from "../components/Reveal";
-import blogHeroImage from "../assets/optimized/blog h.jpg";
 import "./Blogs.css";
 import { updateSEO } from "../utils/seo";
 
@@ -88,152 +84,108 @@ const Blogs = () => {
     ],
   };
 
+  const [featured, ...rest] = blogs;
+  const showFeatured = page === 1 && featured;
+  const gridPosts = showFeatured ? rest : blogs;
+
   return (
-    <main className="blogs-page bg-white text-slate-900" role="main">
+    <div className="eu-page bl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      <header aria-label="Blogs hero">
-        <ParallaxSection
-          backgroundImage={blogHeroImage}
-          strength={200}
-          overlay="bg-emerald-950/55"
-          className="min-h-[50vh]"
-        >
-          <div className="mx-auto flex min-h-[50vh] max-w-6xl flex-col justify-center px-6 py-20 text-white">
-            <nav aria-label="Breadcrumb" className="text-sm text-emerald-100/80">
-              <Link to="/" className="hover:text-white">Home</Link>
-              <span className="mx-2"><ArrowRightIcon className="w-3 h-3 inline" /></span>
-              <span className="text-white">Blogs</span>
-            </nav>
-            <span className="chip-pill mt-4">Blogs</span>
-            <h1 className="mt-6 text-4xl font-semibold md:text-5xl font-serif">
-              Ayurvedic Research & Herbal Medicine Insights
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-emerald-50/90">
-              Botanical extracts, Ayurvedic formulations, and clinical herbal wellness. Doctor-reviewed insights from the Eucrasia research desk.
-            </p>
-          </div>
-        </ParallaxSection>
-      </header>
-
-      <section className="section-spacing mx-auto max-w-6xl px-6" aria-labelledby="blog-grid">
-        <h2 id="blog-grid" className="sr-only">Latest Ayurvedic research and herbal medicine articles</h2>
-        {loading ? (
-          <div className="py-20 text-center text-slate-500" aria-live="polite">Loading insights...</div>
-        ) : blogs.length === 0 ? (
-          <div className="py-20 text-center text-slate-500">No blog posts found yet. Check back soon.</div>
-        ) : (
-          <Reveal useStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogs.map((post) => (
-              <article
-                key={post.id}
-                className="card-base flex flex-col p-6"
-                itemScope
-                itemType="https://schema.org/BlogPosting"
-              >
-                <Link to={getBlogUrl(post)} className="block group">
-                  <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-2xl bg-emerald-50 shadow-sm transition-shadow group-hover:shadow-md">
-                    {post.image ? (
-                      <img
-                        src={getOptimizedImageUrl(post.image, "card")}
-                        alt={`${post.title} - Ayurvedic research and herbal medicine insights from Eucrasia`}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover"
-                        width={400}
-                        height={192}
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-emerald-100 text-emerald-800">No Image</div>
-                    )}
-                  </div>
-                </Link>
-                <span className="text-xs uppercase tracking-[0.2em] text-emerald-700">
-                  {post.tag}
-                </span>
-                <h2 className="mt-3 text-lg font-semibold">
-                  <Link to={getBlogUrl(post)} className="hover:text-emerald-700">
-                    {post.title}
-                  </Link>
-                </h2>
-                <p className="mt-2 text-sm text-slate-600 line-clamp-3" itemProp="description">
-                  {post.excerpt}
-                </p>
-                <time
-                  className="mt-6 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"
-                  dateTime={post.published_at}
-                  itemProp="datePublished"
-                >
-                  {formatDate(post.published_at)}
-                </time>
-              </article>
-            ))}
-          </Reveal>
-        )}
-
-        {totalPages > 1 && (
-          <nav className="mt-10 flex items-center justify-center gap-2" aria-label="Blog pagination">
-            <button
-              type="button"
-              onClick={prevPage}
-              disabled={page <= 1}
-              className="rounded-lg border border-emerald-200 px-4 py-2 text-sm font-medium text-emerald-800 hover:bg-emerald-50 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Previous
-            </button>
-            <span className="px-4 py-2 text-sm text-slate-600">
-              Page {page} of {totalPages} ({totalCount} posts)
-            </span>
-            <button
-              type="button"
-              onClick={nextPage}
-              disabled={page >= totalPages}
-              className="rounded-lg border border-emerald-200 px-4 py-2 text-sm font-medium text-emerald-800 hover:bg-emerald-50 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Next
-            </button>
+      <section className="eu-intro bl-intro">
+        <div className="eu-wrap">
+          <nav aria-label="Breadcrumb">
+            <ol className="eu-breadcrumb">
+              <li><Link to="/">Home</Link></li>
+              <li><span aria-current="page">Blogs</span></li>
+            </ol>
           </nav>
-        )}
-      </section>
-
-      <section className="section-spacing mx-auto max-w-6xl px-6">
-        <div className="card-base flex flex-col items-center justify-between gap-6 p-10 text-center md:flex-row md:text-left">
-          <div>
-            <h2 className="text-2xl font-semibold text-slate-900">
-              Stay in the loop
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Subscribe for monthly research highlights and product updates.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="rounded-full bg-emerald-700 px-6 py-3 text-sm font-semibold text-white"
-            aria-label="Subscribe for blog updates"
-          >
-            Notify Me
-          </button>
+          <h1 className="eu-h1 bl-title">Ayurvedic Research &amp; Herbal Medicine Insights</h1>
+          <p className="eu-lead bl-lead">
+            Botanical extracts, Ayurvedic formulations, and clinical herbal wellness. Doctor-reviewed insights from the
+            Eucrasia research desk.
+          </p>
         </div>
       </section>
 
-      {/* Internal Links */}
-      <section className="section-spacing mx-auto max-w-6xl px-6">
-        <h2 className="text-xl font-semibold text-slate-900 mb-4">Explore More</h2>
-        <nav className="flex flex-wrap gap-4" aria-label="Related pages">
-          <Link to="/about" className="inline-flex rounded-full border border-emerald-200 px-5 py-2.5 text-sm font-medium text-emerald-800 hover:bg-emerald-50">
-            About Eucrasia — Research & quality
-          </Link>
-          <Link to="/doctors" className="inline-flex rounded-full border border-emerald-200 px-5 py-2.5 text-sm font-medium text-emerald-800 hover:bg-emerald-50">
-            D2D
-          </Link>
-          <Link to="/combo-packs" className="inline-flex rounded-full border border-emerald-200 px-5 py-2.5 text-sm font-medium text-emerald-800 hover:bg-emerald-50">
-            Combo Packs
-          </Link>
-        </nav>
+      <section className="bl-list" aria-labelledby="blog-grid">
+        <div className="eu-wrap">
+          <h2 id="blog-grid" className="eu-sr">Latest Ayurvedic research and herbal medicine articles</h2>
+          {loading ? (
+            <div className="bl-grid" aria-busy="true" aria-live="polite">
+              {[0, 1, 2].map((i) => <div key={i} className="bl-skel" />)}
+            </div>
+          ) : blogs.length === 0 ? (
+            <p className="eu-body bl-empty">No blog posts found yet. Check back soon.</p>
+          ) : (
+            <>
+              {showFeatured && (
+                <article className="bl-feature" itemScope itemType="https://schema.org/BlogPosting">
+                  <Link to={getBlogUrl(featured)} className="bl-feature__img" tabIndex={-1} aria-hidden="true">
+                    {featured.image && (
+                      <img src={getOptimizedImageUrl(featured.image, "detail")} alt="" decoding="async" />
+                    )}
+                  </Link>
+                  <div className="bl-feature__body">
+                    <p className="bl-meta">
+                      {featured.tag && <span className="bl-tag">{featured.tag}</span>}
+                      {featured.published_at && <time dateTime={featured.published_at}>{formatDate(featured.published_at)}</time>}
+                    </p>
+                    <h3 className="bl-feature__title" itemProp="headline">
+                      <Link to={getBlogUrl(featured)}>{featured.title}</Link>
+                    </h3>
+                    {featured.excerpt && <p className="eu-body" itemProp="description">{featured.excerpt}</p>}
+                    <Link to={getBlogUrl(featured)} className="eu-link">Read article</Link>
+                  </div>
+                </article>
+              )}
+              {gridPosts.length > 0 && (
+                <div className="bl-grid">
+                  {gridPosts.map((post) => (
+                    <article key={post.id} className="bl-card" itemScope itemType="https://schema.org/BlogPosting">
+                      <Link to={getBlogUrl(post)} className="bl-card__link">
+                        <span className="bl-card__img">
+                          {post.image && <img src={getOptimizedImageUrl(post.image, "card")} alt="" loading="lazy" decoding="async" />}
+                        </span>
+                        <span className="bl-meta">
+                          {post.tag && <span className="bl-tag">{post.tag}</span>}
+                          {post.published_at && <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>}
+                        </span>
+                        <span className="bl-card__title" itemProp="headline">{post.title}</span>
+                        {post.excerpt && <span className="bl-card__excerpt" itemProp="description">{post.excerpt}</span>}
+                      </Link>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+
+          {totalPages > 1 && (
+            <nav className="bl-pager" aria-label="Blog pagination">
+              <button type="button" onClick={prevPage} disabled={page <= 1} className="eu-btn eu-btn--line eu-btn--sm">Previous</button>
+              <span>Page {page} of {totalPages} ({totalCount} posts)</span>
+              <button type="button" onClick={nextPage} disabled={page >= totalPages} className="eu-btn eu-btn--line eu-btn--sm">Next</button>
+            </nav>
+          )}
+        </div>
       </section>
-    </main>
+
+      <section className="eu-cta" aria-label="Explore more">
+        <div className="eu-wrap eu-cta__grid">
+          <div>
+            <p className="eu-cta__title">From research to formulation</p>
+            <p className="eu-cta__sub">See how our standardized extracts are made, or explore the range.</p>
+          </div>
+          <div className="eu-cta__actions">
+            <Link to="/why-eucrasia" className="eu-btn eu-btn--light">Why Eucrasia</Link>
+            <Link to="/combo-packs" className="eu-btn eu-btn--line bl-cta-line">Combo Packs</Link>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 };
 

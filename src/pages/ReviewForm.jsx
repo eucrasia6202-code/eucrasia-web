@@ -1,7 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { supabase } from "../supabaseClient";
-import ParallaxSection from "../components/ParallaxSection";
 import { StarIcon } from "../components/Icons";
 import reviewHeroImg from "../assets/optimized/dia3.JPG";
 import "./ReviewForm.css";
@@ -79,62 +78,52 @@ const ReviewForm = () => {
 
   if (submitted) {
     return (
-      <div className="review-form-page">
-        <ParallaxSection
-          backgroundImage={reviewHeroImg}
-          strength={200}
-          overlay="bg-emerald-950/55"
-          className="min-h-[50vh]"
-        >
-          <div className="mx-auto flex min-h-[50vh] max-w-2xl flex-col justify-center px-6 md:px-8 pt-28 pb-20 text-white text-center">
-            <span className="chip-pill">Thank You</span>
-            <h1 className="mt-6 text-3xl font-semibold md:text-4xl">
-              Your feedback has been submitted
-            </h1>
-            <p className="mt-4 text-emerald-50/90">
-              We appreciate you taking the time to share your experience. Your review will help us improve.
-            </p>
-            <Link
-              to="/reviews"
-              className="mt-8 inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-800"
-            >
-              View all reviews
-            </Link>
+      <div className="eu-page rf">
+        <section className="eu-wrap rf-done">
+          <p className="eu-kicker">Thank You</p>
+          <h1 className="eu-h1">Your feedback has been submitted</h1>
+          <p className="eu-lead">
+            We appreciate you taking the time to share your experience. Your review will help us improve.
+          </p>
+          <div className="rf-done__actions">
+            <Link to="/reviews" className="eu-btn eu-btn--solid">View all reviews</Link>
+            <Link to="/combo-packs" className="eu-link">Back to Combo Packs</Link>
           </div>
-        </ParallaxSection>
+        </section>
       </div>
     );
   }
 
   return (
-    <div className="review-form-page bg-white text-slate-900">
-      <ParallaxSection
-        backgroundImage={reviewHeroImg}
-        strength={200}
-        overlay="bg-emerald-950/55"
-        className="min-h-[55vh]"
-      >
-        <div className="mx-auto flex min-h-[55vh] max-w-2xl flex-col justify-center px-6 md:px-8 pt-28 pb-20 text-white">
-          <span className="chip-pill">Share Your Experience</span>
-          <h1 className="mt-6 text-3xl font-semibold md:text-4xl">
-            How was your experience?
-          </h1>
-          <p className="mt-4 text-emerald-50/90">
-            Your feedback helps us improve. Please take a moment to rate your experience.
-          </p>
+    <div className="eu-page rf">
+      <section className="eu-intro rf-intro">
+        <div className="eu-wrap rf-intro__grid">
+          <div>
+            <nav aria-label="Breadcrumb">
+              <ol className="eu-breadcrumb">
+                <li><Link to="/">Home</Link></li>
+                <li><Link to="/reviews">Reviews</Link></li>
+                <li><span aria-current="page">Write a review</span></li>
+              </ol>
+            </nav>
+            <p className="eu-kicker">Share Your Experience</p>
+            <h1 className="eu-h1">How was your experience?</h1>
+            <p className="eu-lead">Your feedback helps us improve. Please take a moment to rate your experience.</p>
+          </div>
+          <figure className="eu-figure rf-fig"><img src={reviewHeroImg} alt="" /></figure>
         </div>
-      </ParallaxSection>
+      </section>
 
-      <section className="section-spacing mx-auto max-w-xl px-6">
+      <section className="eu-wrap rf-formwrap">
         <form className="review-form-card" onSubmit={handleSubmit}>
-          <h2 className="text-xl font-semibold text-slate-900">
+          <h2 className="eu-h3">
             Product / Service Review
           </h2>
 
           {/* Rating */}
           <div className="review-form-field">
             <label className="review-form-label">
-              Rating <span className="text-red-500">*</span>
+              Rating <span className="rf-req" aria-hidden="true">*</span>
             </label>
             <div
               className="review-form-stars"
@@ -167,7 +156,7 @@ const ReviewForm = () => {
           {/* Tablet names */}
           <div className="review-form-field">
             <label htmlFor="tabletNames" className="review-form-label">
-              Tablet / Product name <span className="text-red-500">*</span>
+              Tablet / Product name <span className="rf-req" aria-hidden="true">*</span>
             </label>
             <input
               id="tabletNames"

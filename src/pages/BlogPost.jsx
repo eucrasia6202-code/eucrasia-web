@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { ArrowRightIcon, ArrowLeftIcon } from "../components/Icons";
 import { supabase } from "../supabaseClient";
 import { getOptimizedImageUrl } from "../utils/imageUrl";
 import DOMPurify from "dompurify";
@@ -65,9 +64,11 @@ const BlogPost = () => {
 
   if (loading) {
     return (
-      <main className="blogs-page bg-white text-slate-900 min-h-[50vh] flex items-center justify-center">
-        <div className="text-slate-500">Loading...</div>
-      </main>
+      <div className="eu-page bl" aria-busy="true">
+        <div className="eu-wrap bl-article">
+          <div className="bl-skel bl-skel--line" /><div className="bl-skel bl-skel--title" /><div className="bl-skel" />
+        </div>
+      </div>
     );
   }
 
@@ -97,58 +98,54 @@ const BlogPost = () => {
   };
 
   return (
-    <main className="blogs-page bg-white text-slate-900" role="main">
+    <div className="eu-page bl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      <article className="mx-auto max-w-3xl px-6 py-16">
-        <nav aria-label="Breadcrumb" className="text-sm text-slate-500 mb-6">
-          <Link to="/" className="hover:text-emerald-700">Home</Link>
-          <span className="mx-2"><ArrowRightIcon className="w-3 h-3 inline" /></span>
-          <Link to="/blogs" className="hover:text-emerald-700">Blogs</Link>
-          <span className="mx-2"><ArrowRightIcon className="w-3 h-3 inline" /></span>
-          <span className="text-slate-900">{post.title}</span>
+      <article className="eu-wrap bl-article">
+        <nav aria-label="Breadcrumb">
+          <ol className="eu-breadcrumb">
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/blogs">Blogs</Link></li>
+            <li><span aria-current="page">{post.title}</span></li>
+          </ol>
         </nav>
 
-        <span className="text-xs uppercase tracking-[0.2em] text-emerald-700">{post.tag}</span>
-        <h1 className="mt-4 text-3xl font-semibold md:text-4xl">{post.title}</h1>
-        <time
-          className="mt-4 block text-sm text-slate-500"
-          dateTime={post.published_at}
-        >
-          {formatDate(post.published_at)}
-        </time>
+        <header className="bl-article__head">
+          <p className="bl-meta">
+            {post.tag && <span className="bl-tag">{post.tag}</span>}
+            {post.published_at && <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>}
+          </p>
+          <h1 className="bl-article__title">{post.title}</h1>
+          {post.excerpt && <p className="eu-lead bl-article__dek">{post.excerpt}</p>}
+        </header>
 
         {post.image && (
-          <div className="mt-8 overflow-hidden rounded-2xl bg-emerald-50">
+          <figure className="eu-figure bl-article__img">
             <img
               src={getOptimizedImageUrl(post.image, "detail")}
               alt={`${post.title} - Ayurvedic research and herbal medicine insights`}
-              loading="lazy"
               decoding="async"
-              className="w-full h-auto object-cover"
-              width={800}
-              height={450}
+              width={1200}
+              height={675}
             />
-          </div>
+          </figure>
         )}
 
-        <div className="mt-8 prose prose-slate max-w-none">
+        <div className="eu-prose">
           {post.content ? (
             <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }} />
           ) : (
-            <p className="text-slate-600">{post.excerpt}</p>
+            <p>{post.excerpt}</p>
           )}
         </div>
 
-        <Link
-          to="/blogs"
-          className="mt-10 inline-flex items-center gap-2 rounded-full border border-emerald-200 px-5 py-2.5 text-sm font-medium text-emerald-800 hover:bg-emerald-50"
-        >
-          <ArrowLeftIcon className="w-4 h-4" /> Back to Blogs
-        </Link>
+        <footer className="bl-article__foot">
+          <Link to="/blogs" className="eu-btn eu-btn--line">Back to Blogs</Link>
+          <Link to="/combo-packs" className="eu-link">Explore Combo Packs</Link>
+        </footer>
       </article>
-    </main>
+    </div>
   );
 };
 

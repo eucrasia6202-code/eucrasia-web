@@ -4,32 +4,33 @@
    ========================================================================== */
 
 :root {
-  --ti-bg: #f7f6f2;
+  /* remapped to the shared Eucrasia tokens (styles/eu-ui.css) */
+  --ti-bg: #ffffff;
   --ti-card: #ffffff;
-  --ti-dark: #0e1a12;
-  --ti-green-deep: #064e3b;
-  --ti-green: #0a7c52;
+  --ti-dark: var(--eu-forest);
+  --ti-green-deep: var(--eu-forest);
+  --ti-green: var(--eu-emerald);
   --ti-green-mid: #10b981;
   --ti-green-light: #a7f3d0;
-  --ti-green-pale: #d1fae5;
-  --ti-green-xpale: #f0fdf4;
-  --ti-amber: #b45309;
-  --ti-amber-pale: #fffbeb;
+  --ti-green-pale: var(--eu-mint-2);
+  --ti-green-xpale: var(--eu-mint);
+  --ti-amber: var(--eu-brass);
+  --ti-amber-pale: #fbf7ef;
   --ti-rose: #be123c;
   --ti-rose-pale: #fff1f2;
-  --ti-text: #111827;
-  --ti-text-muted: #64748b;
-  --ti-border: #e2e8f0;
-  --ti-border-light: #f1f5f9;
-  --ti-ff-display: 'Made Avenue', 'Playfair Display', Georgia, serif;
-  --ti-ff-ui: 'Outfit', sans-serif;
-  --ti-ff-body: 'Outfit', sans-serif;
-  --ti-radius-sm: 8px;
-  --ti-radius-md: 14px;
-  --ti-radius-lg: 22px;
+  --ti-text: var(--eu-ink);
+  --ti-text-muted: var(--eu-slate);
+  --ti-border: var(--eu-line);
+  --ti-border-light: #eef3f0;
+  --ti-ff-display: var(--eu-ff-text);
+  --ti-ff-ui: var(--eu-ff-text);
+  --ti-ff-body: var(--eu-ff-text);
+  --ti-radius-sm: 6px;
+  --ti-radius-md: 8px;
+  --ti-radius-lg: 10px;
   --ti-radius-pill: 9999px;
-  --ti-shadow: 0 4px 20px rgba(10, 124, 82, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
-  --ti-shadow-hover: 0 16px 40px rgba(10, 124, 82, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --ti-shadow: none;
+  --ti-shadow-hover: 0 10px 28px rgba(11, 47, 34, 0.08);
 }
 
 .mti-page {
@@ -47,15 +48,14 @@
    Hero Header (Clean, Compact, Pharmaceutical)
    ───────────────────────────────────────────────────────────────────────────── */
 .mti-hero {
-  background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12), transparent 70%),
-              linear-gradient(180deg, #edf5f0 0%, var(--ti-bg) 100%);
+  background: #fff;
   border-bottom: 1px solid var(--ti-border);
-  padding: 2.25rem 1.5rem 1.75rem;
-  text-align: center;
+  padding: clamp(28px, 4vw, 56px) var(--eu-gutter) clamp(28px, 4vw, 48px);
+  text-align: left;
 }
 
 .mti-hero-container {
-  max-width: 960px;
+  max-width: var(--eu-wrap);
   margin: 0 auto;
 }
 
@@ -1702,3 +1702,11 @@
     padding: 0 0 1.5rem !important;
   }
 }
+
+/* tidy: sentence case labels, left-aligned intro (eu-ui alignment) */
+.mti-page [class*="label"], .mti-page [class*="badge"], .mti-page [class*="chip"],
+.mti-page [class*="eyebrow"], .mti-page [class*="category"], .mti-page [class*="tag"],
+.mti-page h1, .mti-page h2, .mti-page h3, .mti-page h4 { text-transform: none !important; letter-spacing: normal !important; }
+.mti-page h1, .mti-page h2 { letter-spacing: -0.02em !important; }
+.mti-hero-subtitle { margin-left: 0 !important; text-align: left; max-width: 64ch; }
+.mti-hero-container > * { justify-content: flex-start; }
