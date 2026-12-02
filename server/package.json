@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "start": "node index.js",
+    "start": "node server.js",
     "dev": "node --watch index.js"
   },
   "dependencies": {
@@ -17,5 +17,6 @@
   },
   "overrides": {
     "qs": "^6.16.1"
-  }
+  },
+  "main": "server.js"
 }
