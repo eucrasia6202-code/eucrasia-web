@@ -1,104 +1,148 @@
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Link } from "react-router-dom";
-import LoadingScreen from "../components/LoadingScreen";
-import { updateSEO } from "../utils/seo";
-import ParallaxSection from "../components/ParallaxSection";
-import { HospitalIcon, DoctorIcon, LabIcon, StarIcon, ChevronLeftIcon, ChevronRightIcon, ArrowRightIcon } from "../components/Icons";
-import Reveal from "../components/Reveal";
-import PrefetchLink from "../components/PrefetchLink";
-import { buttonHover, cardHover, fadeUp } from "../animations/variants";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
-import { HOME_FAQS } from "../data/faqs";
-import "./HomeRedesign.css";
-import PremiumHero from "../components/PremiumHero";
-import { useEffect, useRef, useState, lazy, Suspense } from "react";
-const HomeFAQ = lazy(() => import("../components/HomeFAQ"));
-import { useLocation } from "react-router-dom";
+import { updateSEO } from "../utils/seo";
 import { supabase } from "../supabaseClient";
 import { useCart } from "../context/CartContext";
 import { kits as localKits } from "../data/kits";
 import { displayPrice } from "../utils/priceUtils";
 import { getOptimizedImageUrl } from "../utils/imageUrl";
+import { HOME_FAQS } from "../data/faqs";
+import { CheckIcon, StarIcon } from "../components/Icons";
+import HomeHero from "./home/HomeHero";
+import "./HomeV2.css";
+
 import naturalExtractImage from "../assets/optimized/natural extract.webp";
+import practitionersImage from "../assets/optimized/ther-home.webp";
 import researchImage from "../assets/optimized/research.webp";
-import doctorTrustedImage from "../assets/optimized/doctor trusted.webp";
 import ctaImage from "../assets/optimized/g.webp";
+import imgBone from "../assets/optimized/bone and joint.webp";
+import imgStress from "../assets/optimized/Stress & Anxiety.webp";
+import imgAntibiotic from "../assets/optimized/Herbal Antibiotic.webp";
+import imgHemorrhoids from "../assets/optimized/Hemorrhoids.webp";
+import imgGastro from "../assets/optimized/Gastro.webp";
+import imgDiabetes from "../assets/optimized/Diabetes.webp";
+import imgLiver from "../assets/optimized/Liver.webp";
+import imgReproductive from "../assets/optimized/Reproductive System.webp";
+import imgVascular from "../assets/optimized/Vascular System.webp";
 
-const pillars = [
-  {
-    title: "Extracting the best from nature",
-    desc: "10x more concentrated than raw herbs for rapid onset.",
-    image: naturalExtractImage,
-    tag: "Botanical",
-    accent: "#059669",
-  },
-];
+/* ------------------------------------------------------------------
+   Content — all copy below already exists on eucrasia.in
+   (Home, Why Eucrasia, About, D2D pages, product data).
+------------------------------------------------------------------- */
 
-const stats = [
-  { label: "Clinic Partnerships", value: 250, suffix: "+", Icon: HospitalIcon },
-  { label: "Physician Endorsements", value: 415, suffix: "+", Icon: DoctorIcon },
-  { label: "Validated Studies", value: 18, suffix: "", Icon: LabIcon },
-];
-
-const testimonials = [
-  { name: "Dr. Meera Singh", role: "Clinical Herbalist" },
-  { name: "Ajay Patel", role: "Patient" },
-  { name: "Dr. Kavita Rao", role: "Physician" },
-];
-
-const testimonialImages = [
-  "https://img.freepik.com/free-photo/portrait-smiling-female-doctor_53419-1682.jpg?semt=ais_hybrid&w=740&q=80",
-  "https://img.freepik.com/free-photo/portrait-handsome-young-man_23-2148884338.jpg?semt=ais_hybrid&w=740&q=80",
-  "https://img.freepik.com/free-photo/portrait-smiling-mature-woman_23-2148647480.jpg?semt=ais_hybrid&w=740&q=80",
-];
-
-const testimonialQuotes = [
-  "The formulations are refined, reliable — I see measurable clinical outcomes in my patients consistently.",
-  "From day one I noticed the difference. No side effects, just steady relief and genuine improvement.",
-  "As a physician, I'm selective about what I recommend. Eucrasia meets the bar — and then exceeds it.",
-];
-
-// SEO
 const HOME_SEO = {
   title: "Eucrasia | Premium Ayurvedic Wellness",
-  description: "Experience Eucrasia - Premium ayurvedic wellness, herbal supplements & doctor-trusted clinical formulations in India. Clinical grade pharma for holistic well-being.",
+  description:
+    "Experience Eucrasia - Premium ayurvedic wellness, herbal supplements & doctor-trusted clinical formulations in India. Clinical grade pharma for holistic well-being.",
   keywords: "ayurvedic wellness, clinical herbal supplements, premium ayurveda india, botanical extracts",
 };
 
+const CREDENTIALS = [
+  { value: "46+", label: "Years of pharmaceutical expertise" },
+  { value: "250+", label: "Clinic Partnerships" },
+  { value: "415+", label: "Physician Endorsements" },
+  { value: "18", label: "Validated Studies" },
+];
 
+const ASSURANCES = [
+  "10x Concentrated Standardized Extracts",
+  "Purity Guaranteed, Heavy Metal Tested",
+  "Doctor-Trusted Formulations",
+  "Evidence-Led Ayurvedic Pharma",
+];
 
+const RAW_VS_EXTRACT = [
+  { raw: "Unpredictable Potency", extract: "Standardized Actives" },
+  { raw: "Industrial Pollutants", extract: "Clinical Purity" },
+  { raw: "High Volume Dosage", extract: "10x Concentration" },
+  { raw: "Low Bioavailability", extract: "Rapid Systemic Entry" },
+];
 
+const EXTRACT_BENEFITS = [
+  { title: "Maximized Potency", text: "Extracts contain phytochemicals in a concentrated form which increases potency." },
+  { title: "Predictable Outcomes", text: "Standardized extracts ensure a consistent level of specific active compounds leading to reliable, precise and predictable outcomes." },
+  { title: "Improved Absorption", text: "Modern extraction techniques improve solubility and absorption rates of active ingredients in body." },
+  { title: "Reduced Side Effects", text: "Extracts used are designed to isolate beneficial compounds and remove potentially unwanted phytochemicals, leading to reduced side effects." },
+  { title: "Longer Shelf Life", text: "Extracts offer stability and longer shelf life." },
+];
 
+// Therapeutic areas (same names + images as the D2D page)
+const AREAS = [
+  { name: "Bone & Joint", image: imgBone, match: ["bone & joint"] },
+  { name: "Stress & Anxiety", image: imgStress, match: ["stress & anxiety", "insomnia"] },
+  { name: "Herbal Antibiotic", image: imgAntibiotic, match: ["herbal antibiotic"] },
+  { name: "Gastro", image: imgGastro, match: ["gastro"] },
+  { name: "Liver", image: imgLiver, match: ["liver"] },
+  { name: "Diabetes", image: imgDiabetes, match: ["diabetes"] },
+  { name: "Vascular", image: imgVascular, match: ["vascular", "circulation"] },
+  { name: "Hemorrhoids", image: imgHemorrhoids, match: ["hemorrhoids"] },
+  { name: "Reproductive", image: imgReproductive, match: ["reproductive"] },
+];
 
+const PROCESS = [
+  { title: "Market Survey", desc: "Market survey for the need of a product." },
+  { title: "Identify Drawbacks", desc: "Drawbacks of existing brands in market." },
+  { title: "Physician Consultation", desc: "Discuss with the large clientele of Ayurvedic Physicians." },
+  { title: "Dravya Guna Study", desc: "Dig deep into the Dravya guna of each suitable herb." },
+  { title: "Small Batch Mfg", desc: "Decide the dosage form and manufacture in small batches." },
+  { title: "Clinical Trials", desc: "Widely distribute dosage packs of product to Vaidyas for clinical trials." },
+  { title: "Feedback & Refinement", desc: "Garner feedback and modify if required." },
+  { title: "Stability Testing", desc: "Conduct stability and shelf-life tests." },
+  { title: "Ayush Licence & Mfg", desc: "Procure Ayush licence and manufacture in larger batches." },
+  { title: "Market Release", desc: "Stringent Quality control followed by release into market." },
+];
 
-const MotionLink = motion.create(Link);
+const D2D_STEPS = [
+  { title: "Professional Registry", desc: "Clinicians register with valid credentials to ensure access is restricted to qualified professionals." },
+  { title: "Therapeutic Browsing", desc: "Access our full range of 10x standardized formulations, segmented by therapeutic specialization." },
+  { title: "Optimized Bulk Ordering", desc: "Seamless ordering through our clinical team with volume-based pricing for clinic operations." },
+  { title: "Fresh Lab Delivery", desc: "Direct fulfillment to your clinic, ensuring the highest stability and potency of active extracts." },
+];
+
+const TESTIMONIALS = [
+  { name: "Dr. Meera Singh", role: "Clinical Herbalist", quote: "The formulations are refined, reliable — I see measurable clinical outcomes in my patients consistently." },
+  { name: "Ajay Patel", role: "Patient", quote: "From day one I noticed the difference. No side effects, just steady relief and genuine improvement." },
+  { name: "Dr. Kavita Rao", role: "Physician", quote: "As a physician, I'm selective about what I recommend. Eucrasia meets the bar — and then exceeds it." },
+];
+
+/* ------------------------------------------------------------------ */
+
+const initials = (name) =>
+  name.replace(/^Dr\.?\s+/i, "").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+
+const productHref = (p) => (p.type === "kit" ? `/product/${p.id}` : `/doctors/${p.id}`);
+
+const cleanIndication = (text = "") => {
+  const t = text.replace(/^Indications:\s*/i, "").trim();
+  return t.length > 96 ? `${t.slice(0, 94).replace(/[\s,(]+\S*$/, "")}…` : t;
+};
+
+const splitBenefits = (b) => {
+  if (!b) return [];
+  if (Array.isArray(b)) return b;
+  return String(b).split(/\s*[,·]\s*/).map((s) => s.trim()).filter(Boolean);
+};
+
+const mergeKits = (dbKits) =>
+  dbKits.map((db) => {
+    const local = localKits.find((l) => l.id === db.id);
+    if (!local) return db;
+    const dbImg = db.image && db.image.includes("supabase.co");
+    const dbCarousel = db.carouselImages?.length > 0 && db.carouselImages[0].includes("supabase.co");
+    return {
+      ...local,
+      ...db,
+      image: dbImg ? db.image : local.image,
+      carouselImages: dbCarousel ? db.carouselImages : local.carouselImages,
+    };
+  });
 
 const Home = () => {
   const location = useLocation();
-  const [statCounts, setStatCounts] = useState(stats.map(() => 0));
-
-  const [featuredKits, setFeaturedKits] = useState([]);
-
   const [orderSuccess, setOrderSuccess] = useState(!!location.state?.orderSuccess);
-  const [isMobile, setIsMobile] = useState(typeof window !== "undefined" ? window.innerWidth <= 768 : false);
-  const statsRef = useRef(null);
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  useEffect(() => {
-    if (location.state?.orderSuccess) {
-      setOrderSuccess(true);
-      window.history.replaceState({}, "", location.pathname);
-      const t = setTimeout(() => setOrderSuccess(false), 6000);
-      return () => clearTimeout(t);
-    }
-  }, [location.state?.orderSuccess, location.pathname]);
-
-
+  const [products, setProducts] = useState([]);
+  const [posts, setPosts] = useState([]);
 
   useEffect(() => {
     const prevTitle = updateSEO(HOME_SEO, "/");
@@ -106,456 +150,439 @@ const Home = () => {
   }, []);
 
   useEffect(() => {
-    const fetchFeaturedKits = async () => {
-      try {
-        const { getWithSWR } = await import("../utils/fetchCache");
-        const cacheKey = "products:featured-kits:v5";
-
-        const fetchFromDb = async () => {
-          const { data, error } = await supabase
-            .from("products")
-            .select("id, title, image, carouselImages, category, description, price, stock")
-            .eq("type", "kit")
-            .limit(6);
-          if (error) throw error;
-
-          const kitsFromDb = data || [];
-          if (kitsFromDb.length > 0) {
-            return kitsFromDb.map(db => {
-              const local = localKits.find(l => l.id === db.id);
-              if (!local) return db;
-              const dbHasStoredImg = db.image && db.image.includes("supabase.co");
-              const dbHasStoredCarousel = db.carouselImages && db.carouselImages.length > 0 && db.carouselImages[0].includes("supabase.co");
-              return {
-                ...local,
-                ...db,
-                image: dbHasStoredImg ? db.image : local.image,
-                carouselImages: dbHasStoredCarousel ? db.carouselImages : local.carouselImages,
-              };
-            });
-          }
-          return localKits.slice(0, 6);
-        };
-
-        const initialKits = await getWithSWR(cacheKey, fetchFromDb, (fresh) => {
-          setFeaturedKits(fresh);
-        });
-        if (initialKits) {
-          setFeaturedKits(initialKits);
-        }
-      } catch (err) {
-        console.error("Error fetching kits:", err);
-        setFeaturedKits(localKits.slice(0, 6));
-      }
-    };
-    fetchFeaturedKits();
-  }, []);
+    if (!location.state?.orderSuccess) return undefined;
+    setOrderSuccess(true);
+    window.history.replaceState({}, "", location.pathname);
+    const t = setTimeout(() => setOrderSuccess(false), 6000);
+    return () => clearTimeout(t);
+  }, [location.state?.orderSuccess, location.pathname]);
 
   useEffect(() => {
-    const node = statsRef.current;
-    if (!node) return undefined;
-    let animationFrame = 0;
-    const duration = 1200;
-    const animateCounts = () => {
-      const start = performance.now();
-      const tick = (now) => {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        setStatCounts(stats.map((stat) => Math.round(stat.value * eased)));
-        if (progress < 1) animationFrame = requestAnimationFrame(tick);
-      };
-      cancelAnimationFrame(animationFrame);
-      animationFrame = requestAnimationFrame(tick);
-    };
-    const observer = new IntersectionObserver(
-      (entries) => { if (entries.some((e) => e.isIntersecting)) animateCounts(); },
-      { threshold: 0.35 }
-    );
-    observer.observe(node);
-    return () => { cancelAnimationFrame(animationFrame); observer.disconnect(); };
+    let cancelled = false;
+    (async () => {
+      try {
+        const { getWithSWR } = await import("../utils/fetchCache");
+        const fetchProducts = async () => {
+          const { data, error } = await supabase
+            .from("products")
+            .select("id, title, type, category, description, benefits, price, stock, image, carouselImages");
+          if (error) throw error;
+          return data || [];
+        };
+        const initial = await getWithSWR("products:home:v2", fetchProducts, (fresh) => {
+          if (!cancelled) setProducts(fresh);
+        });
+        if (!cancelled && initial) setProducts(initial);
+      } catch (err) {
+        console.error("Error fetching products:", err);
+      }
+    })();
+    (async () => {
+      try {
+        const { data, error } = await supabase
+          .from("blogs")
+          .select("id, title, tag, excerpt, image, published_at")
+          .order("published_at", { ascending: false })
+          .limit(3);
+        if (error) throw error;
+        if (!cancelled) setPosts(data || []);
+      } catch (err) {
+        console.error("Error fetching blogs:", err);
+      }
+    })();
+    return () => { cancelled = true; };
   }, []);
 
-  const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
+  const dbKits = products.filter((p) => p.type === "kit");
+  const kits = dbKits.length ? mergeKits(dbKits) : products.length ? [] : localKits;
+  const areaProducts = (area) =>
+    products.filter((p) => area.match.includes(String(p.category || "").toLowerCase()));
 
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Eucrasia",
-    description: "Clinical-grade Ayurvedic herbal formulations and doctor-trusted herbal extracts.",
-    url: baseUrl,
-  };
-  const medicalBizSchema = {
-    "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
-    name: "Eucrasia",
-    description: "Evidence-based Ayurvedic herbal pharma. Doctor-trusted formulations for clinical use.",
-    url: baseUrl,
-  };
-  const productSchema = featuredKits.length > 0 ? {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: featuredKits.slice(0, 4).map((kit, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: { "@type": "Product", name: kit.title, description: kit.description || "Ayurvedic wellness kit", url: `${baseUrl}/product/${kit.id}` },
-    })),
-  } : null;
-  const reviewSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Eucrasia",
-    aggregateRating: { "@type": "AggregateRating", ratingValue: "5", reviewCount: testimonials.length },
-    review: testimonials.map((t) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: t.name },
-      reviewRating: { "@type": "Rating", ratingValue: "5" },
-      reviewBody: "Eucrasia's formulas are refined, reliable, and patient-approved.",
-    })),
-  };
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: HOME_FAQS.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: { "@type": "Answer", text: faq.a },
-    })),
-  };
+  const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
+  const schemas = [
+    { "@context": "https://schema.org", "@type": "Organization", name: "Eucrasia", description: "Clinical-grade Ayurvedic herbal formulations and doctor-trusted herbal extracts.", url: baseUrl },
+    { "@context": "https://schema.org", "@type": "MedicalBusiness", name: "Eucrasia", description: "Evidence-based Ayurvedic herbal pharma. Doctor-trusted formulations for clinical use.", url: baseUrl },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: HOME_FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ];
+  if (kits.length) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      itemListElement: kits.slice(0, 4).map((k, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: { "@type": "Product", name: k.title, description: k.description || "Ayurvedic wellness kit", url: `${baseUrl}/product/${k.id}` },
+      })),
+    });
+  }
 
   return (
-    <main className="home-page bg-white text-slate-900 overflow-x-hidden" role="main">
+    <main className="hm" role="main">
       {orderSuccess && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-emerald-600 text-white text-sm font-semibold shadow-lg animate-fade-in">
-          Order placed successfully! Thank you for your purchase.
-        </div>
+        <div className="hm-toast" role="status">Order placed successfully! Thank you for your purchase.</div>
       )}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalBizSchema) }} />
-      {productSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      {schemas.map((s, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+      ))}
 
-      {/* ===== PREMIUM HERO CAROUSEL ===== */}
-      <PremiumHero />
+      <h1 className="hm-sr">Eucrasia — Premium Ayurvedic Wellness and doctor-trusted clinical formulations</h1>
 
+      <HomeHero />
 
-      {/* ===== MARQUEE (varied narrative for better engagement) ===== */}
-      <section className="home-marquee-wrapper" aria-label="Product excellence">
-        <div className="home-marquee-track" aria-hidden="true">
-          {[
-            "10x Concentrated Standardized Extracts",
-            "Clinical-Grade Performance",
-            "Ancient Wisdom, Scientifically Validated",
-            "Doctor-Trusted Formulations",
-            "Rapid Absorption for Quick Relief",
-            "Evidence-Led Ayurvedic Pharma",
-            "Purity Guaranteed, Heavy Metal Tested",
-            "Redefining Clinical Outcomes"
-          ].map((item, i) => (
-            <span key={i} className="home-marquee-item">{item}<span className="home-marquee-sep" /></span>
-          ))}
-        </div>
-      </section>
-
-      {/* ===== TRUST STRIP: Animated stat orbs ===== */}
-      <section className="hr2-trust-strip">
-        <div className="hr2-trust-inner">
-          <div className="hr2-trust-label">
-            <span className="chip-pill">Trusted by Doctors</span>
-            <h2 className="hr2-trust-heading">Clinically tested &amp; trusted<br />formulations</h2>
-          </div>
-          <div ref={statsRef} className="hr2-stat-orbs">
-            {stats.map((stat, i) => (
-              <div key={stat.label} className="hr2-orb">
-                <div className="hr2-orb-icon"><stat.Icon /></div>
-                <div className="hr2-orb-value">
-                  {statCounts[i]}{stat.suffix}
-                </div>
-                <div className="hr2-orb-label">{stat.label}</div>
+      {/* ── Credentials ───────────────────────────────────────── */}
+      <section className="hm-creds" aria-label="Clinically tested & trusted formulations">
+        <div className="hm-wrap">
+          <dl className="hm-creds__grid">
+            {CREDENTIALS.map((c) => (
+              <div key={c.label} className="hm-creds__item">
+                <dt className="hm-creds__label">{c.label}</dt>
+                <dd className="hm-creds__value">{c.value}</dd>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="hr2-bento-section" aria-label="Our core principles">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-start mb-8">
-            {/* Header Column */}
-            <div className="hr2-bento-header md:!text-left md:sticky md:top-24 m-0 p-0 text-left">
-              <span className="chip-pill inline-block mb-4">Our Core Principles</span>
-              <h2 className="hr2-bento-title text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mt-0">Designed for<br />precise clinical response</h2>
-            </div>
-            
-            {/* Content Column */}
-            <div className="flex flex-col justify-center pt-2">
-              <div className="grid gap-8 md:grid-cols-1 md:gap-12">
-                {pillars.map((pillar) => (
-                  <div key={pillar.title} className="text-left">
-                    <span className="inline-block px-3 py-1 text-xs font-bold tracking-wider uppercase rounded-full mb-3" style={{ color: pillar.accent, backgroundColor: `${pillar.accent}15` }}>
-                      {pillar.tag}
-                    </span>
-                    <h3 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">{pillar.title}</h3>
-                    <p className="text-lg text-slate-600">{pillar.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          
-          {/* Rectangular Box */}
-          <div className="text-left mt-10 p-8 bg-emerald-50/50 rounded-2xl border border-emerald-100 w-full max-w-6xl mx-auto">
-            <span className="inline-block px-3 py-1 text-xs font-bold tracking-wider uppercase text-emerald-700 bg-emerald-100 rounded-full mb-3">The Extract Advantage</span>
-            <h3 className="text-2xl md:text-3xl font-bold text-emerald-950 mb-3">Concentration for faster &amp; targeted relief</h3>
-            <p className="text-lg text-emerald-800/80 mb-6 max-w-2xl">
-              Our standardized extracts isolate the potent phytochemicals, ensuring consistent reliability that raw herbs simply cannot match.
-            </p>
-            <Link
-              to="/why-eucrasia"
-              className="inline-flex items-center gap-2 font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
-            >
-              See Why Eucrasia <ArrowRightIcon className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== FEATURED KITS ===== */}
-      <section className="hr2-kits-section">
-        <div className="hr2-kits-header">
-          <div>
-            <span className="chip-pill">Featured Combo packs</span>
-            <h2 className="hr2-kits-title">Curated for<br />holistic wellness</h2>
-          </div>
-          <Link to="/combo-packs" className="hr2-kits-view-all inline-flex items-center gap-2">
-            View all combo packs <ArrowRightIcon className="w-4 h-4" />
-          </Link>
-        </div>
-
-        {featuredKits.length === 0 ? (
-          <div className="hr2-kits-empty">
-            <p>Wellness combo packs coming soon. <Link to="/combo-packs" className="text-emerald-700 underline">Explore combo packs</Link>.</p>
-          </div>
-        ) : (
-          <div className="hr2-kits-grid">
-            {featuredKits.map((kit, i) => (
-              <FeaturedKitCard key={kit.id} kit={kit} i={i} />
+          </dl>
+          <ul className="hm-creds__assure">
+            {ASSURANCES.map((a) => (
+              <li key={a}><CheckIcon className="hm-ico" />{a}</li>
             ))}
-          </div>
-        )}
-      </section>
-
-      {/* ===== CTA (bg image full-bleed) ===== */}
-      <section
-        className="relative overflow-hidden py-12"
-        style={{
-          backgroundImage: `url(${ctaImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
-      >
-        <div className="absolute inset-0 bg-emerald-950/25" aria-hidden="true" />
-        <div className="relative z-10 mx-auto max-w-5xl px-6 py-8 text-center text-white">
-          <Reveal>
-            <motion.h2 variants={fadeUp} className="text-3xl font-semibold md:text-4xl max-w-3xl mx-auto leading-tight">
-              Churning the sea of Ayurvedic knowledge to extract the best for consumers.
-            </motion.h2>
-            <motion.p variants={fadeUp} className="mt-4 text-base text-emerald-50/90 max-w-2xl mx-auto">
-              Discover physician-preferred formulations designed for measurable health outcomes.
-            </motion.p>
-          </Reveal>
+          </ul>
         </div>
       </section>
 
-      {/* ===== TESTIMONIALS: horizontal stacked cards ===== */}
-      <section className="hr2-testimonials-section">
-        <div className="hr2-testimonials-header">
-          <span className="chip-pill">Testimonials</span>
-          <h2 className="hr2-testimonials-title">Trusted by those<br />who matter most</h2>
-        </div>
-        <div className="hr2-testimonials-grid">
-          {testimonials.map((item, index) => (
-            <motion.article
-              key={item.name}
-              className="hr2-testimonial-card"
-              whileHover={{ y: -5, transition: { duration: 0.25 } }}
-              itemScope
-              itemType="https://schema.org/Review"
-            >
-              <div className="hr2-testimonial-quote-mark">"</div>
-              <p className="hr2-testimonial-text">
-                {testimonialQuotes[index % testimonialQuotes.length]}
+      {/* ── Extract advantage ─────────────────────────────────── */}
+      <section className="hm-sec hm-extract" aria-labelledby="hm-extract-title">
+        <div className="hm-wrap">
+          <div className="hm-extract__intro">
+            <div className="hm-extract__text">
+              <h2 id="hm-extract-title" className="hm-h2">Designed for precise clinical response</h2>
+              <h3 className="hm-extract__sub">Extracting the best from nature</h3>
+              <p className="hm-lead">10x more concentrated than raw herbs for rapid onset.</p>
+              <p className="hm-body">
+                Our standardized extracts isolate the potent phytochemicals, ensuring consistent reliability
+                that raw herbs simply cannot match.
               </p>
-              <div className="hr2-testimonial-stars flex gap-0.5" aria-hidden="true">
-                {[1, 2, 3, 4, 5].map((i) => <StarIcon key={i} className="w-4 h-4 text-amber-400" />)}
-              </div>
-              <div className="hr2-testimonial-author">
-                <div className="hr2-testimonial-avatar">
-                  <img
-                    src={testimonialImages[index % testimonialImages.length]}
-                    alt={`${item.name}`}
-                    className="hr2-testimonial-avatar-img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div>
-                  <div className="hr2-testimonial-name" itemProp="author" itemScope itemType="https://schema.org/Person">
-                    <span itemProp="name">{item.name}</span>
-                  </div>
-                  <div className="hr2-testimonial-role">{item.role}</div>
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </section>
+              <Link to="/why-eucrasia" className="hm-link">See Why Eucrasia</Link>
+            </div>
+            <figure className="hm-extract__figure">
+              <img src={naturalExtractImage} alt="Botanicals and standardized herbal extract" loading="lazy" width="1500" height="1500" />
+            </figure>
+          </div>
 
-      {/* ===== EXPLORE MORE (internal links) ===== */}
-      <section className="hr2-explore-section" aria-labelledby="explore-more">
-        <div className="hr2-explore-inner">
-          <h2 id="explore-more" className="hr2-explore-heading">Explore More</h2>
-          <nav className="hr2-explore-grid" aria-label="Related pages">
-            {[
-              {
-                to: "/about",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="hr2-explore-svg">
-                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                  </svg>
-                ),
-                label: "About Eucrasia",
-                sub: "Our story & research",
-              },
-              {
-                to: "/why-eucrasia",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="hr2-explore-svg">
-                    <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                  </svg>
-                ),
-                label: "Why Eucrasia",
-                sub: "Our difference",
-              },
-              {
-                to: "/doctors",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="hr2-explore-svg">
-                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-                  </svg>
-                ),
-                label: "D2D",
-                sub: "Direct To Doctors",
-              },
-              {
-                to: "/combo-packs",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="hr2-explore-svg">
-                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                    <line x1="3" y1="6" x2="21" y2="6" />
-                    <path d="M16 10a4 4 0 0 1-8 0" />
-                  </svg>
-                ),
-                label: "Combo Packs",
-                sub: "Daily wellness",
-              },
-              {
-                to: "/blogs",
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="hr2-explore-svg">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-                    <line x1="8" y1="7" x2="16" y2="7" />
-                    <line x1="8" y1="11" x2="16" y2="11" />
-                  </svg>
-                ),
-                label: "Blogs",
-                sub: "Herbal research",
-              },
-            ].map((link) => (
-              <Link key={link.to} to={link.to} className="hr2-explore-card">
-                <span className="hr2-explore-icon">{link.icon}</span>
-                <span className="hr2-explore-label">{link.label}</span>
-                <span className="hr2-explore-sub">{link.sub}</span>
-                <span className="hr2-explore-arrow"><ArrowRightIcon className="w-4 h-4" /></span>
-              </Link>
+          <div className="hm-compare">
+            <h3 className="hm-h3">Concentration for faster &amp; targeted relief</h3>
+            <table className="hm-compare__table">
+              <thead>
+                <tr>
+                  <th scope="col">Raw Botanicals</th>
+                  <th scope="col">Eucrasia Extracts</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RAW_VS_EXTRACT.map((r) => (
+                  <tr key={r.raw}>
+                    <td>{r.raw}</td>
+                    <td><CheckIcon className="hm-ico" />{r.extract}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>Raw herbs contain non-essential fibers and potential contaminants that dilute efficacy and slow down absorption.</td>
+                  <td>Our extracts concentrate the essential alkaloids and antioxidants, delivering precisely what the body needs for rapid restoration.</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <dl className="hm-benefits">
+            {EXTRACT_BENEFITS.map((b) => (
+              <div key={b.title} className="hm-benefits__item">
+                <dt>{b.title}</dt>
+                <dd>{b.text}</dd>
+              </div>
             ))}
-          </nav>
+          </dl>
         </div>
       </section>
 
-      {/* ===== FAQ: Split layout ===== */}
-      <Suspense fallback={<div className="h-96" />}>
-        <HomeFAQ />
-      </Suspense>
+      {/* ── Therapeutic areas ─────────────────────────────────── */}
+      <section className="hm-sec hm-areas" aria-labelledby="hm-areas-title">
+        <div className="hm-wrap">
+          <header className="hm-sechead">
+            <h2 id="hm-areas-title" className="hm-h2">Therapeutic areas</h2>
+            <p className="hm-body">
+              Our full range of 10x standardized formulations, segmented by therapeutic specialization.
+            </p>
+            <Link to="/therapeutic-index" className="hm-link">Open the Therapeutic Index</Link>
+          </header>
+          <ul className="hm-areas__grid">
+            {AREAS.map((area) => {
+              const list = areaProducts(area);
+              return (
+                <li key={area.name} className="hm-area">
+                  <div className="hm-area__img">
+                    <img src={area.image} alt="" loading="lazy" width="800" height="436" />
+                  </div>
+                  <h3 className="hm-area__name">{area.name}</h3>
+                  {list.length > 0 && (
+                    <ul className="hm-area__products">
+                      {list.map((p) => (
+                        <li key={p.id}>
+                          <Link to={productHref(p)}>{p.title}</Link>
+                          {p.type === "doctor" && p.description && (
+                            <span className="hm-area__ind">{cleanIndication(p.description)}</span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
 
+      {/* ── Combo packs ───────────────────────────────────────── */}
+      <section className="hm-sec hm-kits" aria-labelledby="hm-kits-title">
+        <div className="hm-wrap">
+          <header className="hm-sechead hm-sechead--row">
+            <div>
+              <h2 id="hm-kits-title" className="hm-h2">Curated for holistic wellness</h2>
+              <p className="hm-body">Ayurvedic caplets and gel combo packs, available to order online.</p>
+            </div>
+            <Link to="/combo-packs" className="hm-link">View all combo packs</Link>
+          </header>
+          {kits.length === 0 ? (
+            <p className="hm-body">
+              Wellness combo packs coming soon. <Link to="/combo-packs" className="hm-link">Explore combo packs</Link>
+            </p>
+          ) : (
+            <div className="hm-kits__list">
+              {kits.map((kit) => <KitFeature key={kit.id} kit={kit} />)}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── Process ───────────────────────────────────────────── */}
+      <section className="hm-sec hm-process" aria-labelledby="hm-process-title">
+        <div className="hm-wrap">
+          <div className="hm-process__head">
+            <div>
+              <h2 id="hm-process-title" className="hm-h2">How a Eucrasia formulation is made</h2>
+              <p className="hm-body">
+                Drawing from 46 years of manufacturing &amp; marketing expertise — choosing the right herb in the
+                right concentration for a disease, and collaborating with Ayurvedic physicians to confirm measurable
+                health outcomes.
+              </p>
+            </div>
+            <figure className="hm-process__figure">
+              <img src={researchImage} alt="Eucrasia research laboratory" loading="lazy" width="1500" height="844" />
+            </figure>
+          </div>
+          <ol className="hm-process__steps">
+            {PROCESS.map((s, i) => (
+              <li key={s.title} className="hm-step">
+                <span className="hm-step__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="hm-step__title">{s.title}</h3>
+                <p className="hm-step__desc">{s.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── D2D ───────────────────────────────────────────────── */}
+      <section className="hm-d2d" aria-labelledby="hm-d2d-title">
+        <div className="hm-wrap hm-d2d__grid">
+          <div className="hm-d2d__copy">
+            <h2 id="hm-d2d-title" className="hm-h2">Direct To Doctors (D2D)</h2>
+            <p className="hm-lead">
+              Our D2D formulations are high-concentration therapeutic agents designed for professional diagnosis
+              and prescription.
+            </p>
+            <p className="hm-body">
+              By eliminating middlemen, we ensure that every batch delivered to your clinic is fresh from our lab,
+              maintaining the integrity of our standardized extracts and providing better value for your practice.
+            </p>
+            <ol className="hm-d2d__steps">
+              {D2D_STEPS.map((s) => (
+                <li key={s.title}>
+                  <strong>{s.title}</strong>
+                  <span>{s.desc}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="hm-d2d__actions">
+              <Link to="/doctors" className="hm-btn hm-btn--light">Visit the practitioner registry</Link>
+              <Link to="/contact" className="hm-link hm-link--light">Talk to our clinical team</Link>
+            </div>
+          </div>
+          <figure className="hm-d2d__figure">
+            <img src={practitionersImage} alt="Therapeutic Ayurveda for practitioners" loading="lazy" width="1536" height="1024" />
+          </figure>
+        </div>
+      </section>
+
+      {/* ── Statement ─────────────────────────────────────────── */}
+      <section className="hm-statement" style={{ backgroundImage: `url(${ctaImage})` }} aria-label="Our philosophy">
+        <div className="hm-wrap">
+          <p className="hm-statement__quote">
+            Churning the sea of Ayurvedic knowledge to extract the best for consumers.
+          </p>
+          <p className="hm-statement__sub">
+            Discover physician-preferred formulations designed for measurable health outcomes.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Testimonials ──────────────────────────────────────── */}
+      <section className="hm-sec hm-voices" aria-labelledby="hm-voices-title">
+        <div className="hm-wrap">
+          <header className="hm-sechead hm-sechead--row">
+            <h2 id="hm-voices-title" className="hm-h2">Trusted by those who matter most</h2>
+            <Link to="/reviews" className="hm-link">Read reviews</Link>
+          </header>
+          <div className="hm-voices__grid">
+            {TESTIMONIALS.map((t) => (
+              <figure key={t.name} className="hm-voice">
+                <div className="hm-voice__stars" aria-label="Rated 5 out of 5">
+                  {[0, 1, 2, 3, 4].map((i) => <StarIcon key={i} className="hm-star" />)}
+                </div>
+                <blockquote className="hm-voice__quote">{t.quote}</blockquote>
+                <figcaption className="hm-voice__who">
+                  <span className="hm-voice__mono" aria-hidden="true">{initials(t.name)}</span>
+                  <span>
+                    <span className="hm-voice__name">{t.name}</span>
+                    <span className="hm-voice__role">{t.role}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Journal ───────────────────────────────────────────── */}
+      {posts.length > 0 && (
+        <section className="hm-sec hm-journal" aria-labelledby="hm-journal-title">
+          <div className="hm-wrap">
+            <header className="hm-sechead hm-sechead--row">
+              <h2 id="hm-journal-title" className="hm-h2">Herbal research &amp; insights</h2>
+              <Link to="/blogs" className="hm-link">All articles</Link>
+            </header>
+            <div className="hm-journal__grid">
+              {posts.map((post) => (
+                <article key={post.id} className="hm-post">
+                  <Link to={`/blogs/${post.id}`} className="hm-post__link">
+                    {post.image && (
+                      <div className="hm-post__img">
+                        <img
+                          src={getOptimizedImageUrl(post.image, "card")}
+                          alt=""
+                          loading="lazy"
+                          onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }}
+                        />
+                      </div>
+                    )}
+                    {post.tag && <p className="hm-post__tag">{post.tag}</p>}
+                    <h3 className="hm-post__title">{post.title}</h3>
+                    {post.excerpt && <p className="hm-post__excerpt">{post.excerpt}</p>}
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── FAQ ───────────────────────────────────────────────── */}
+      <section className="hm-sec hm-faq" aria-labelledby="hm-faq-title">
+        <div className="hm-wrap hm-faq__grid">
+          <div>
+            <h2 id="hm-faq-title" className="hm-h2">Ayurvedic Herbal Extracts &amp; Clinical Wellness</h2>
+            <p className="hm-body">
+              Everything you need to know about our clinical-grade formulations, standardized extracts, and
+              doctor-endorsed approach.
+            </p>
+            <Link to="/why-eucrasia" className="hm-link">Learn more about our science</Link>
+          </div>
+          <div className="hm-faq__list">
+            {HOME_FAQS.map((f, i) => (
+              <details key={f.q} className="hm-faq__item" open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 };
 
-const FeaturedKitCard = ({ kit, i }) => {
+const KitFeature = ({ kit }) => {
   const { addItem } = useCart();
-  const [hoverIdx, setHoverIdx] = useState(0);
-  const images = kit.carouselImages && kit.carouselImages.length > 0
-    ? kit.carouselImages
-    : [kit.image];
+  const images = kit.carouselImages?.length ? kit.carouselImages : [kit.image];
+  const [active, setActive] = useState(0);
+  const benefits = splitBenefits(kit.benefits).slice(0, 4);
+  const outOfStock = (kit.stock ?? 0) === 0;
 
   return (
-    <motion.article
-      key={kit.id}
-      className={`hr2-kit-card ${i === 0 ? "hr2-kit-card--featured" : ""}`}
-      whileHover={{ y: -4, transition: { duration: 0.25 } }}
-      onMouseLeave={() => setHoverIdx(0)}
-    >
-      <div className="hr2-kit-img-wrap relative">
-        <img
-          src={getOptimizedImageUrl(images[hoverIdx], "card")}
-          alt={`${kit.title} - Ayurvedic wellness combo pack`}
-          loading="lazy"
-          decoding="async"
-          className="hr2-kit-img"
-          onError={(e) => { e.target.src = 'https://placehold.co/600x400?text=Product+Image'; }}
-        />
+    <article className="hm-kit">
+      <div className="hm-kit__gallery">
+        <div className="hm-kit__main">
+          <img
+            src={getOptimizedImageUrl(images[active], "card")}
+            alt={`${kit.title} - Ayurvedic wellness combo pack`}
+            loading="lazy"
+            onError={(e) => { if (kit.image && e.currentTarget.src !== kit.image) e.currentTarget.src = kit.image; }}
+          />
+        </div>
         {images.length > 1 && (
-          <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
-            {images.map((_, dotIdx) => (
-              <span
-                key={dotIdx}
-                onMouseEnter={() => setHoverIdx(dotIdx)}
-                className={`w-1.5 h-1.5 rounded-full border border-black/5 cursor-pointer transition-all duration-200 ${hoverIdx === dotIdx ? "bg-emerald-600 w-3" : "bg-white/80"
-                  }`}
-              />
+          <div className="hm-kit__thumbs" role="group" aria-label={`${kit.title} photos`}>
+            {images.slice(0, 4).map((src, i) => (
+              <button
+                key={src + i}
+                type="button"
+                className={`hm-kit__thumb${i === active ? " is-active" : ""}`}
+                onClick={() => setActive(i)}
+                aria-label={`Show photo ${i + 1}`}
+                aria-pressed={i === active}
+              >
+                <img src={getOptimizedImageUrl(src, "thumbnail")} alt="" loading="lazy" />
+              </button>
             ))}
           </div>
         )}
       </div>
-      <div className="hr2-kit-body">
-        <h3 className="hr2-kit-name">{kit.title}</h3>
-        <p className="hr2-kit-desc line-clamp-2">{kit.description}</p>
-        <div className="hr2-kit-footer">
-          <div className="hr2-kit-footer-top">
-            <span className="hr2-kit-price">{displayPrice(kit.price)}</span>
-            <span className="hr2-kit-stock text-sm text-slate-500">
-              {(kit.stock ?? 0) === 0 ? "Out of stock" : `${kit.stock} in stock`}
-            </span>
+      <div className="hm-kit__info">
+        {kit.category && <p className="hm-kit__cat">{kit.category}</p>}
+        <h3 className="hm-kit__title">{kit.title}</h3>
+        {kit.description && <p className="hm-body">{kit.description}</p>}
+        {benefits.length > 0 && (
+          <ul className="hm-kit__benefits">
+            {benefits.map((b) => <li key={b}><CheckIcon className="hm-ico" />{b}</li>)}
+          </ul>
+        )}
+        <div className="hm-kit__buy">
+          <div>
+            <p className="hm-kit__price">{displayPrice(kit.price)}</p>
+            <p className="hm-kit__stock">{outOfStock ? "Out of stock" : `${kit.stock} in stock`}</p>
           </div>
-          <div className="hr2-kit-actions">
-            <Link to={`/product/${kit.id}`} className="hr2-kit-btn-secondary">
-              Details
-            </Link>
-            <button
-              type="button"
-              className="hr2-kit-btn-primary"
-              onClick={() => addItem(kit.id, kit)}
-              disabled={(kit.stock ?? 0) === 0}
-            >
+          <div className="hm-kit__actions">
+            <button type="button" className="hm-btn hm-btn--solid" onClick={() => addItem(kit.id, kit)} disabled={outOfStock}>
               Add to cart
             </button>
+            <Link to={`/product/${kit.id}`} className="hm-btn hm-btn--line">Details</Link>
           </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 };
 
