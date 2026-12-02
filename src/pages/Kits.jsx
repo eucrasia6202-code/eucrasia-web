@@ -4,7 +4,7 @@ import { useCart } from "../context/CartContext";
 import { supabase } from "../supabaseClient";
 import { getOptimizedImageUrl } from "../utils/imageUrl";
 import { displayPrice } from "../utils/priceUtils";
-import { kits as localKits } from "../data/kits";
+import { kits as localKits, withLocalKitImages } from "../data/kits";
 import { updateSEO } from "../utils/seo";
 import { CheckIcon } from "../components/Icons";
 import storeBgImage from "../assets/optimized/store bg.webp";
@@ -31,8 +31,9 @@ const splitBenefits = (b) => {
   return String(b).split(/\s*[,·]\s*/).map((s) => s.trim()).filter(Boolean);
 };
 
-const mergeKits = (rows) =>
-  rows.map((db) => {
+const mergeKits = (rows) => rows.map((db) => withLocalKitImages(mergeOne(db)));
+
+const mergeOne = (db) => {
     const local = localKits.find((l) => l.id === db.id);
     if (!local) return db;
     const dbImg = db.image && db.image.includes("supabase.co");
@@ -43,7 +44,7 @@ const mergeKits = (rows) =>
       image: dbImg ? db.image : local.image,
       carouselImages: dbCarousel ? db.carouselImages : local.carouselImages,
     };
-  });
+};
 
 const Kits = () => {
   const [kits, setKits] = useState([]);
@@ -76,7 +77,7 @@ const Kits = () => {
           if (error) throw error;
           return data?.length ? mergeKits(data) : localKits;
         };
-        const initial = await getWithSWR("products:kits:v6", fetchFromDb, (fresh) => { if (!cancelled) setKits(fresh); });
+        const initial = await getWithSWR("products:kits:v7", fetchFromDb, (fresh) => { if (!cancelled) setKits(fresh); });
         if (!cancelled && initial) setKits(initial);
       } catch (err) {
         console.error(err);

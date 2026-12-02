@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { updateSEO } from "../utils/seo";
 import { supabase } from "../supabaseClient";
 import { useCart } from "../context/CartContext";
-import { kits as localKits } from "../data/kits";
+import { kits as localKits, withLocalKitImages } from "../data/kits";
 import { displayPrice } from "../utils/priceUtils";
 import { getOptimizedImageUrl } from "../utils/imageUrl";
 import { HOME_FAQS } from "../data/faqs";
@@ -124,19 +124,20 @@ const splitBenefits = (b) => {
   return String(b).split(/\s*[,·]\s*/).map((s) => s.trim()).filter(Boolean);
 };
 
-const mergeKits = (dbKits) =>
-  dbKits.map((db) => {
-    const local = localKits.find((l) => l.id === db.id);
-    if (!local) return db;
-    const dbImg = db.image && db.image.includes("supabase.co");
-    const dbCarousel = db.carouselImages?.length > 0 && db.carouselImages[0].includes("supabase.co");
-    return {
-      ...local,
-      ...db,
-      image: dbImg ? db.image : local.image,
-      carouselImages: dbCarousel ? db.carouselImages : local.carouselImages,
-    };
-  });
+const mergeKit = (db) => {
+  const local = localKits.find((l) => l.id === db.id);
+  if (!local) return db;
+  const dbImg = db.image && db.image.includes("supabase.co");
+  const dbCarousel = db.carouselImages?.length > 0 && db.carouselImages[0].includes("supabase.co");
+  return {
+    ...local,
+    ...db,
+    image: dbImg ? db.image : local.image,
+    carouselImages: dbCarousel ? db.carouselImages : local.carouselImages,
+  };
+};
+
+const mergeKits = (dbKits) => dbKits.map((db) => withLocalKitImages(mergeKit(db)));
 
 const Home = () => {
   const location = useLocation();

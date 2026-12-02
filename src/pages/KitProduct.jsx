@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { supabase } from "../supabaseClient";
 import { displayPrice } from "../utils/priceUtils";
-import { kits as localKits } from "../data/kits";
+import { kits as localKits, withLocalKitImages } from "../data/kits";
 import { updateSEO } from "../utils/seo";
 import { loadTherapeuticIndex, hasTherapeuticIndex } from "../utils/therapeuticIndex";
 import { CheckIcon } from "../components/Icons";
@@ -81,7 +81,7 @@ const KitProduct = () => {
           if (error) throw error;
           return result;
         });
-        if (!cancelled) setKit(mergeLocal(data, localKits.find((k) => k.id === targetId)));
+        if (!cancelled) setKit(withLocalKitImages(mergeLocal(data, localKits.find((k) => k.id === targetId))));
       } catch (err) {
         console.error(err);
         if (!cancelled) setKit(localKits.find((k) => k.id === targetId) || null);
@@ -95,7 +95,7 @@ const KitProduct = () => {
         .select("id, title, image, category, price")
         .eq("type", "kit")
         .neq("id", targetId);
-      if (!cancelled && data) setOthers(data);
+      if (!cancelled && data) setOthers(data.map(withLocalKitImages));
     })();
     loadTherapeuticIndex(targetId).then((ti) => { if (!cancelled) setHasTi(hasTherapeuticIndex(ti)); });
     return () => { cancelled = true; };

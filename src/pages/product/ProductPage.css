@@ -17,7 +17,7 @@
 .pp-gallery { position: sticky; top: calc(var(--eu-header-h) + 20px); }
 .pp-gallery__main {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   border-radius: var(--eu-radius);
   overflow: hidden;
   background: #fff;
@@ -44,7 +44,7 @@
 .pp-gallery__thumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
 .pp-gallery__thumbs::-webkit-scrollbar { display: none; }
 .pp-gallery__thumb {
-  flex: none; width: 84px; height: 84px; padding: 0;
+  flex: none; width: 96px; height: 72px; padding: 0;
   border-radius: 4px; overflow: hidden; cursor: pointer;
   border: 1.5px solid var(--eu-line); background: #fff; opacity: 0.72;
   transition: opacity 160ms ease, border-color 160ms ease;
@@ -191,7 +191,7 @@
 
 /* skeleton + not found */
 .pp-skel { height: 16px; border-radius: 6px; background: linear-gradient(90deg, #eef3f0 25%, #f7faf8 50%, #eef3f0 75%); background-size: 200% 100%; animation: pp-shimmer 1.4s infinite; margin-bottom: 14px; }
-.pp-skel--img { aspect-ratio: 1 / 1; height: auto; margin-top: 40px; }
+.pp-skel--img { aspect-ratio: 4 / 3; height: auto; margin-top: 40px; }
 .pp-skel--sm { width: 40%; }
 .pp-skel--lg { height: 40px; width: 80%; margin-top: 40px; }
 @keyframes pp-shimmer { to { background-position: -200% 0; } }
@@ -205,7 +205,7 @@
   .pp-top { grid-template-columns: 1fr; }
   .pp-gallery { position: static; }
   .pp-section { grid-template-columns: 1fr; }
-  .pp-gallery__thumb { width: 68px; height: 68px; }
+  .pp-gallery__thumb { width: 76px; height: 57px; }
   .pp-mobilebar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;

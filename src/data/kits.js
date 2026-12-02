@@ -1,6 +1,9 @@
 import stress1 from '../assets/optimized/stressD1.JPG';
 import stress2 from '../assets/optimized/stressD2.JPG';
 import stress3 from '../assets/optimized/stressD3.JPG';
+import stressCaplets from '../assets/optimized/stressdip-caplets.jpg';
+import stressGelTube from '../assets/optimized/stressdip-gel-tube.jpg';
+import stressGelBox from '../assets/optimized/stressdip-gel-box.jpg';
 import carousel1 from '../assets/optimized/carousel1.webp';
 import carousel2 from '../assets/optimized/carousel2.webp';
 
@@ -11,8 +14,12 @@ export const kits = [
     subtitle: "(Caplets & Gel)",
     category: "Stress & Anxiety",
     price: "₹2,800",
-    image: stress1,
-    carouselImages: [stress1, stress2, stress3],
+    image: stressCaplets,
+    carouselImages: [stressCaplets, stressGelTube, stressGelBox],
+    // Photos shipped with the site take priority over the images stored in
+    // the database for this product (set Dec 2026). Remove this flag to go
+    // back to managing StressDIP photos from the admin panel.
+    preferLocalImages: true,
     description: "For stress, anxiety and tension relief support.",
     benefits: "Calm focus · Nervous system balance",
     includes: ["StressDIP Caplets", "StressDIP Gel"],
@@ -55,3 +62,12 @@ export const kits = [
     ],
   },
 ];
+
+
+/** Apply bundled photos for kits flagged with preferLocalImages. */
+export const withLocalKitImages = (product) => {
+  if (!product) return product;
+  const local = kits.find((k) => k.id === product.id);
+  if (!local?.preferLocalImages) return product;
+  return { ...product, image: local.image, carouselImages: local.carouselImages };
+};
