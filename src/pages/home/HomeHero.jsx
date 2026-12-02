@@ -3,8 +3,7 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import joditHero from "../../assets/optimized/jodit-hero.webp";
-import fitobacProduct from "../../assets/optimized/1.png";
-import fitobacLife from "../../assets/optimized/2.png";
+import fitobacHero from "../../assets/optimized/fitobac-hero.webp";
 import hepoHero from "../../assets/optimized/hepo-hero.webp";
 import stressHero from "../../assets/optimized/stressdip-hero.webp";
 import varicasiaHero from "../../assets/optimized/varicasia-hero.webp";
@@ -28,10 +27,15 @@ const SLIDES = [
     id: "fitobac",
     product: "Fitobac",
     area: "Herbal Antibiotic",
-    headline: "From Agony to bliss",
-    line: "Curated to cure/manage chronic afflictions",
-    productImage: fitobacProduct,
-    lifeImage: fitobacLife,
+    tab: "Herbal Antibiotic",
+    headline: "Broad-Spectrum Ayurvedic Antimicrobial Support",
+    line: "Fitobac is used for respiratory, urinary, GI tract and skin infections, with antibacterial, antifungal, antiviral and antiprotozoal action.",
+    note: "From Agony to bliss. Curated to cure/manage chronic afflictions.",
+    wideImage: fitobacHero,
+    wideRatio: "1184 / 887",
+    fade: "tight",
+    wideAlt: "Fitobac Caplets packs and blister with Ayurvedic herbs, ginger and amla",
+    badges: ["Ayurvedic formulation", "Clinically oriented", "Trusted by physicians"],
     to: "/doctors/fitobac-caplets",
   },
   {
@@ -109,7 +113,7 @@ const HomeHero = () => {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className={`hm-hero__stage${slide.wideImage ? " is-banner" : ""}`}>
+      <div className={`hm-hero__stage${slide.wideImage ? " is-banner" : ""}${slide.fade === "tight" ? " is-tight" : ""}`}>
       <AnimatePresence>
         {slide.wideImage && (
           <motion.div key={`bg-${slide.id}`} className="hm-hero__bg" aria-hidden="true" {...fade}>
