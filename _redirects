@@ -1,0 +1,5 @@
+# Typo redirect (must be before SPA catch-all)
+/adkmin    /admin    301
+
+# SPA fallback - all routes to index.html
+/*    /index.html   200
