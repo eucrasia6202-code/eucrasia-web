@@ -4,8 +4,9 @@ import stress3 from '../assets/optimized/stressD3.JPG';
 import stressCombo from '../assets/optimized/stressdip-combo.jpg';
 import stressCaplets from '../assets/optimized/stressdip-caplets.jpg';
 import stressGel from '../assets/optimized/stressdip-gel.jpg';
-import carousel1 from '../assets/optimized/carousel1.webp';
-import carousel2 from '../assets/optimized/carousel2.webp';
+import variCombo from '../assets/optimized/varicasia-combo.jpg';
+import variCaplets from '../assets/optimized/varicasia-caplets.jpg';
+import variGel from '../assets/optimized/varicasia-gel.jpg';
 
 export const kits = [
   {
@@ -46,8 +47,9 @@ export const kits = [
     subtitle: "(Caplets & Gel)",
     category: "Circulation",
     price: "₹3,200",
-    image: carousel1,
-    carouselImages: [carousel1, carousel2],
+    image: variCombo,
+    carouselImages: [variCombo, variCaplets, variGel],
+    preferLocalImages: true,
     description: "Support for varicose veins and circulation comfort.",
     benefits: "Vein tone support · Soothing relief",
     includes: ["Varicasia Caplets", "Varicasia Gel"],

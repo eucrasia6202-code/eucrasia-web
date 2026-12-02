@@ -77,7 +77,7 @@ const Kits = () => {
           if (error) throw error;
           return data?.length ? mergeKits(data) : localKits;
         };
-        const initial = await getWithSWR("products:kits:v8", fetchFromDb, (fresh) => { if (!cancelled) setKits(fresh); });
+        const initial = await getWithSWR("products:kits:v9", fetchFromDb, (fresh) => { if (!cancelled) setKits(fresh); });
         if (!cancelled && initial) setKits(initial);
       } catch (err) {
         console.error(err);
@@ -167,7 +167,7 @@ const Kits = () => {
 };
 
 const KitCard = ({ kit, onAdd }) => {
-  const images = (kit.carouselImages?.length ? kit.carouselImages : [kit.image]).filter(Boolean);
+  const images = [kit.image, ...(kit.carouselImages || [])].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
   const [active, setActive] = useState(0);
   const outOfStock = (kit.stock ?? 0) === 0;
   const benefits = splitBenefits(kit.benefits).slice(0, 3);

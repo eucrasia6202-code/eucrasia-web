@@ -170,7 +170,7 @@ const Home = () => {
           if (error) throw error;
           return data || [];
         };
-        const initial = await getWithSWR("products:home:v3", fetchProducts, (fresh) => {
+        const initial = await getWithSWR("products:home:v4", fetchProducts, (fresh) => {
           if (!cancelled) setProducts(fresh);
         });
         if (!cancelled && initial) setProducts(initial);
@@ -528,7 +528,7 @@ const Home = () => {
 
 const KitFeature = ({ kit }) => {
   const { addItem } = useCart();
-  const images = kit.carouselImages?.length ? kit.carouselImages : [kit.image];
+  const images = [kit.image, ...(kit.carouselImages || [])].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
   const [active, setActive] = useState(0);
   const benefits = splitBenefits(kit.benefits).slice(0, 4);
   const outOfStock = (kit.stock ?? 0) === 0;
