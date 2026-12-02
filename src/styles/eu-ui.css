@@ -179,6 +179,15 @@
 .eu-cta__sub { margin: 0; color: rgba(255,255,255,.78); max-width: 52ch; }
 .eu-cta__actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
+/* Toast (add to cart etc.) */
+.pp-toast {
+  position: fixed; top: calc(var(--eu-header-h) + 14px); left: 50%; transform: translateX(-50%);
+  z-index: 70; padding: 12px 20px; border-radius: 999px;
+  background: var(--eu-forest); color: #fff; font-size: 15px; font-weight: 500;
+  box-shadow: 0 12px 32px rgba(11, 47, 34, 0.25);
+}
+.pp-toast a { color: #a7f3d0; text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; }
+
 @media (max-width: 900px) {
   .eu-split, .eu-intro__grid { grid-template-columns: 1fr; }
   .eu-intro .eu-figure { order: -1; }
