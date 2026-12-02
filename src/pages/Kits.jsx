@@ -77,7 +77,7 @@ const Kits = () => {
           if (error) throw error;
           return data?.length ? mergeKits(data) : localKits;
         };
-        const initial = await getWithSWR("products:kits:v9", fetchFromDb, (fresh) => { if (!cancelled) setKits(fresh); });
+        const initial = await getWithSWR("products:kits:v10", fetchFromDb, (fresh) => { if (!cancelled) setKits(fresh); });
         if (!cancelled && initial) setKits(initial);
       } catch (err) {
         console.error(err);

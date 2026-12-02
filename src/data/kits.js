@@ -7,6 +7,7 @@ import stressGel from '../assets/optimized/stressdip-gel.jpg';
 import variCombo from '../assets/optimized/varicasia-combo.jpg';
 import variCaplets from '../assets/optimized/varicasia-caplets.jpg';
 import variGel from '../assets/optimized/varicasia-gel.jpg';
+import variPacking from '../assets/optimized/varicasia-packing.jpg';
 
 export const kits = [
   {
@@ -48,7 +49,7 @@ export const kits = [
     category: "Circulation",
     price: "₹3,200",
     image: variCombo,
-    carouselImages: [variCombo, variCaplets, variGel],
+    carouselImages: [variCombo, variCaplets, variGel, variPacking],
     preferLocalImages: true,
     description: "Support for varicose veins and circulation comfort.",
     benefits: "Vein tone support · Soothing relief",
