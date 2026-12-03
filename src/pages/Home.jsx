@@ -39,7 +39,7 @@ const HOME_SEO = {
 };
 
 const CREDENTIALS = [
-  { value: "46+", label: "Years of pharmaceutical expertise" },
+  { value: "47+", label: "Years of pharmaceutical expertise" },
   { value: "250+", label: "Clinic Partnerships" },
   { value: "415+", label: "Physician Endorsements" },
   { value: "18", label: "Validated Studies" },
@@ -376,7 +376,7 @@ const Home = () => {
             <div>
               <h2 id="hm-process-title" className="hm-h2">How a Eucrasia formulation is made</h2>
               <p className="hm-body">
-                Drawing from 46 years of manufacturing &amp; marketing expertise — choosing the right herb in the
+                Drawing from 47+ years of manufacturing &amp; marketing expertise — choosing the right herb in the
                 right concentration for a disease, and collaborating with Ayurvedic physicians to confirm measurable
                 health outcomes.
               </p>

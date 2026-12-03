@@ -36,12 +36,12 @@ const ABOUT_FAQS = [
 const VALUES = [
   { label: "Clinical Integrity", desc: "Every formulation is validated by real-world practitioner feedback." },
   { label: "Botanical Purity", desc: "Sourced from pristine regions and tested for zero contaminants." },
-  { label: "Ethical Legacy", desc: "Built on 46+ years of pharmaceutical expertise and patient-first values." },
+  { label: "Ethical Legacy", desc: "Built on 47+ years of pharmaceutical expertise and patient-first values." },
   { label: "Global Vision", desc: "Advancing Ayurveda as a mainstream medical science for everyone." },
 ];
 
 const PIPELINE = [
-  { label: "Heritage", desc: "Drawing from 46 years of manufacturing & marketing expertise.", image: sourcingImage },
+  { label: "Heritage", desc: "Drawing from 47+ years of manufacturing & marketing expertise.", image: sourcingImage },
   { label: "Innovation", desc: "Choosing the right herb in the right concentration for a disease.", image: extractingImage },
   { label: "Validation", desc: "Collaborating with Ayurvedic physicians to confirm measurable health outcomes.", image: clinicalImage },
   { label: "Impact", desc: "Delivering clinical-grade solutions that restore health and build lasting trust.", image: qualityImage },
@@ -89,7 +89,7 @@ const About = () => {
           </nav>
           <div className="eu-intro__grid">
             <div>
-              <p className="eu-kicker">46+ years of Pharmaceutical experience</p>
+              <p className="eu-kicker">47+ years of Pharmaceutical experience</p>
               <h1 className="eu-h1">Extracting the best from Ayurveda</h1>
               <p className="eu-lead">
                 Founded on nearly five decades of varied expertise, Eucrasia bridges ancient Ayurved wisdom to present day
@@ -112,7 +112,7 @@ const About = () => {
           <div>
             <h2 id="ab-story" className="eu-h2">Our story</h2>
             <p className="eu-lead">
-              Eucrasia was founded by Shri Rambabu Vinjamuri, whose 46-year career in Pharmaceutical Marketing and
+              Eucrasia was founded by Shri Rambabu Vinjamuri, whose 47-year career in Pharmaceutical Marketing and
               production defines our standard for manufacturing discipline.
             </p>
             <p className="eu-body">
