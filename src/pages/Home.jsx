@@ -170,7 +170,7 @@ const Home = () => {
           if (error) throw error;
           return data || [];
         };
-        const initial = await getWithSWR("products:home:v8", fetchProducts, (fresh) => {
+        const initial = await getWithSWR("products:home:v9", fetchProducts, (fresh) => {
           if (!cancelled) setProducts(fresh);
         });
         if (!cancelled && initial) setProducts(initial);
