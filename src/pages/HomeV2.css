@@ -204,19 +204,21 @@
 }
 .hm-hero__note { font-size: 14.5px; color: var(--slate); margin: 0; }
 .hm-hero__claim {
-  margin: 18px 0 0;
-  padding: 6px 0 6px 16px;
-  border-left: 3px solid var(--brass);
-  max-width: 40ch;
+  margin: 22px 0 0;
+  padding: 16px 22px 16px 20px;
+  border-left: 4px solid var(--brass);
+  border-radius: 0 10px 10px 0;
+  background: rgba(251, 246, 236, 0.96);
+  max-width: 44ch;
 }
 .hm-hero__claim-title {
   margin: 0;
   font-family: var(--ff-disp);
-  font-size: clamp(20px, 1.7vw, 24px);
-  line-height: 1.2;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.15;
   color: var(--forest);
 }
-.hm-hero__claim-sub { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--forest-2); }
+.hm-hero__claim-sub { margin: 6px 0 0; font-size: 16px; line-height: 1.45; font-weight: 500; color: #8a6a2f; }
 
 /* Strip of the three promises under the slider */
 .hm-claims { background: var(--mint); border-top: 1px solid var(--mint-2); color: var(--forest); }
@@ -266,49 +268,6 @@
 
 .hm-hero__media { position: relative; align-self: stretch; display: flex; align-items: center; }
 
-/* Promise seal on the hero image (stays put while slides change) */
-.hm-seal {
-  position: absolute;
-  z-index: 3;
-  top: var(--seal-y, 0px);
-  left: var(--seal-x, 0px);
-  visibility: visible;
-  width: 152px;
-  height: 152px;
-  margin: 0;
-  padding: 0 18px;
-  transition: top 600ms ease, left 600ms ease;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: var(--forest);
-  color: #fff;
-  box-shadow: 0 0 0 5px #fff, 0 0 0 7px var(--brass), 0 14px 32px rgba(11, 47, 34, 0.28);
-  transform: rotate(-8deg);
-}
-.hm-seal::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border-radius: 50%;
-  border: 1px dashed rgba(233, 216, 180, 0.55);
-  pointer-events: none;
-}
-.hm-seal__num {
-  font-family: var(--ff-disp);
-  font-size: 36px;
-  line-height: 1;
-  color: #e9d8b4;
-}
-@media (min-width: 901px) and (max-width: 1180px) {
-  .hm-seal { left: max(var(--seal-x, 0px), -30px); width: 128px; height: 128px; padding: 0 14px; }
-  .hm-seal__num { font-size: 30px !important; }
-  .hm-seal__text { font-size: 11px !important; }
-}
-.hm-seal__text { margin-top: 6px; font-size: 12.5px; line-height: 1.3; font-weight: 500; }
 .hm-hero__pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -353,6 +312,7 @@
 }
 .hm-hero__stage.is-banner .hm-hero__media { visibility: hidden; }
 .hm-hero__stage.is-tight .hm-hero__headline { max-width: 12ch; }
+.hm-hero__stage.is-tight .hm-hero__claim { max-width: 30ch; }
 .hm-hero__stage.is-tight .hm-hero__bg::after {
   background:
     linear-gradient(180deg, rgba(255,255,255,0) 72%, #fff 100%),
@@ -819,10 +779,6 @@
   .hm-hero__grid { grid-template-columns: 1fr; min-height: 0; gap: 28px; }
   .hm-hero__bg { display: none; }
   .hm-hero__stage.is-banner .hm-hero__media { visibility: visible; }
-  .hm-seal { top: -18px; left: auto; right: 10px; transition: none; width: 118px; height: 118px; padding: 0 14px; box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--brass), 0 10px 24px rgba(11, 47, 34, 0.28); }
-  .hm-seal::before { inset: 6px; }
-  .hm-seal__num { font-size: 28px; }
-  .hm-seal__text { margin-top: 4px; font-size: 10.5px; }
   .hm-hero__copy { padding: 8px 0 0; }
   .hm-hero__frame { max-height: none; }
   .hm-hero__frame--life { transform: translateY(24px); }
