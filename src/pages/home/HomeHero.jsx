@@ -4,7 +4,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import joditHero from "../../assets/optimized/jodit-hero.webp";
 import fitobacHero from "../../assets/optimized/fitobac-hero.webp";
-import hepoHero from "../../assets/optimized/hepo-hero.webp";
+import resoHero from "../../assets/optimized/reso-hero.webp";
+import resoHeroMobile from "../../assets/optimized/reso-hero-mobile.webp";
 import stressHero from "../../assets/optimized/stressdip-hero.webp";
 import varicasiaHero from "../../assets/optimized/varicasia-hero.webp";
 
@@ -30,6 +31,22 @@ const SLIDES = [
     to: "/doctors/jodit-caplets",
   },
   {
+    id: "reso",
+    product: "Reso Forte",
+    area: "Bone & Joint Care",
+    tab: "Arthritis & Spine",
+    headline: "For Arthritis, Spondylitis, Frozen Shoulder & Lumbago",
+    line: "Reso Forte, with 1600 mg Salai Guggulu per caplet, helps support joint cartilage and ease inflammation and pain.",
+    claim: { title: "Maximum clinical outcomes", sub: "Ayurvedic Products designed to provide maximum clinical outcomes" },
+    wideImage: resoHero,
+    mobileImage: resoHeroMobile, // tighter crop for the stacked mobile layout
+    wideRatio: "1106 / 887",
+    fade: "tight",
+    wideAlt: "Reso Forte Caplets pack on stone with turmeric and leaves, beside an illustrated knee joint",
+    badges: ["Ayurvedic formulation", "Clinically oriented", "Trusted by physicians"],
+    to: "/doctors/reso-forte-caplets",
+  },
+  {
     id: "fitobac",
     product: "Fitobac",
     area: "Herbal Antibiotic",
@@ -43,19 +60,6 @@ const SLIDES = [
     wideAlt: "Fitobac Caplets packs and blister with Ayurvedic herbs, ginger and amla",
     badges: ["Ayurvedic formulation", "Clinically oriented", "Trusted by physicians"],
     to: "/doctors/fitobac-caplets",
-  },
-  {
-    id: "hepo",
-    product: "Hepo-TS",
-    area: "Liver Care",
-    tab: "Liver",
-    headline: "Ayurvedic Support for Healthy Liver Function",
-    line: "Hepo-TS helps maintain liver health and supports detoxification and overall metabolic balance.",
-    claim: { title: "Maximum clinical outcomes", sub: "Ayurvedic Products designed to provide maximum clinical outcomes" },
-    wideImage: hepoHero,
-    wideAlt: "Hepo-TS Caplets packs with Ayurvedic herbs and amla, beside an illustrated liver",
-    badges: ["Ayurvedic formulation", "Clinically oriented", "Trusted by physicians"],
-    to: "/doctors/hepo-ts-caplets",
   },
   {
     id: "stressdip",
@@ -164,7 +168,7 @@ const HomeHero = () => {
           <AnimatePresence mode="wait">
             {slide.wideImage ? (
               <motion.figure key={slide.id} className="hm-hero__wide" style={slide.wideRatio ? { aspectRatio: slide.wideRatio } : undefined} {...fade}>
-                <img src={slide.wideImage} alt={slide.wideAlt} width="1174" height="887" fetchpriority={index === 0 ? "high" : "auto"} />
+                <img src={slide.mobileImage || slide.wideImage} alt={slide.wideAlt} width="1174" height="887" fetchpriority={index === 0 ? "high" : "auto"} />
               </motion.figure>
             ) : (
             <motion.div key={slide.id} className="hm-hero__pair" {...fade}>
