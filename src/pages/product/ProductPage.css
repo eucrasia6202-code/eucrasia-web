@@ -227,3 +227,5 @@
 }
 
 .pp-gallery { min-width: 0; }
+
+.pp-lead { margin: 0 0 10px; font-weight: 500; color: var(--eu-forest); }

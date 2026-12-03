@@ -84,7 +84,15 @@ const SectionBody = ({ section }) => {
       </ul>
     );
   }
-  return <ul className="pp-bullets">{items.map((t, j) => <li key={j}>{t}</li>)}</ul>;
+  // A composition list can open with a lead line ("Each one gram film coated caplet contains…")
+  const lead = /^each\b/i.test(items[0] || "") ? items[0] : null;
+  const rest = lead ? items.slice(1) : items;
+  return (
+    <>
+      {lead && <p className="eu-body pp-lead">{lead}</p>}
+      <ul className="pp-bullets">{rest.map((t, j) => <li key={j}>{t}</li>)}</ul>
+    </>
+  );
 };
 
 const OPEN_COUNT = 3;

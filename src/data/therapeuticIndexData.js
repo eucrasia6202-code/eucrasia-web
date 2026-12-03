@@ -98,7 +98,7 @@ Inflammaging (For Seniors): One caplet, once a day`,
       {
         heading: "Composition",
         type: "table",
-        body: `Each Caplet contains extracts equivalent to
+        body: `Each one gram film coated caplet contains extracts equivalent to
 Salai Guggulu | 1600 mg
 Shudh Guggulu | 1200 mg
 Nirgundi | 1200 mg
@@ -171,7 +171,7 @@ One caplet twice a day in Grade II & III cases`,
       {
         heading: "Composition",
         type: "table",
-        body: `Each capsule contains extracts equivalent to
+        body: `Each one gram film coated caplet contains extracts equivalent to
 KHADIRA | 500 mg
 NIMBA | 600 mg
 APAMARGA | 600 mg
@@ -238,7 +238,7 @@ Aswagandha, Brahmi, Shankhapusphi, Malkangini and Vacha compliment ANXIMO-S in t
       {
         heading: "Composition",
         type: "table",
-        body: `Each caplet contains extracts equivalent to
+        body: `Each one gram film coated caplet contains extracts equivalent to
 Jatamanasi | 1200 mg
 Tagar | 1200 mg
 Aswagandha | 600 mg
@@ -320,7 +320,7 @@ Manjistha is a supreme Lymphatic tonic. It has a long history of being used in I
       {
         heading: "Composition",
         type: "table",
-        body: `Each caplet contains extracts equivalent to
+        body: `Each one gram film coated caplet contains extracts equivalent to
 MANJISTHA | 600 mg
 NIMBA | 800 mg
 HARIDRA | 350 mg
@@ -407,7 +407,7 @@ Hence, for the first time in India, a three-way comprehensive approach to treat 
       {
         heading: "Composition",
         type: "table",
-        body: `Each caplet contains extracts equivalent to
+        body: `Each one gram film coated caplet contains extracts equivalent to
 GUDUCHI | 1200 mg
 KARPUR KACHARI | 320 mg
 YESTHIMADHU | 800 mg
@@ -490,7 +490,7 @@ In orthopedic practice, Fracture-healing is dependent on the individual immune s
       {
         heading: "Composition",
         type: "table",
-        body: `Each caplet contains extracts equivalent to in mgs
+        body: `Each one gram film coated caplet contains extracts equivalent to in mgs
 ASWAGANDHA | 1200
 NIRGUNDI | 900
 HADJOD | 3000
@@ -549,7 +549,7 @@ The liver plays an important role in the regulation of glycogen and sugar levels
       {
         heading: "Composition",
         type: "table",
-        body: `Each capsule contains extracts equivalent to in mg
+        body: `Each one gram film coated caplet contains extracts equivalent to in mg
 BHUIAMLAKI | 600
 KATUKI | 300
 PUNERNAVA | 200
@@ -621,7 +621,7 @@ Thus , kavach is a very effective in increasing the libido. Kavach increases the
       {
         heading: "Composition",
         type: "table",
-        body: `Each capsule contains extracts equivalent to
+        body: `Each one gram film coated caplet contains extracts equivalent to
 ASWAGANDHA | 800
 GOKSHUR | 200
 KAVACH BHEEJ | 500
@@ -737,7 +737,7 @@ Hadjod provides significant contration of veins, by acting on smooth muscles of 
       {
         heading: "Composition",
         type: "table",
-        body: `Each caplet contains extracts equivalent to
+        body: `Each one gram film coated caplet contains extracts equivalent to
 Gotu kola | 1600 mg
 Guggulu | 1000 mg
 Hadjod | 1000 mg
@@ -890,7 +890,7 @@ Jyothismathi: Known as the “Intellect Tree” ; used to enhance memory and men
       {
         heading: "Composition",
         type: "table",
-        body: `Each caplet contains extracts equivalent to
+        body: `Each one gram film coated caplet contains extracts equivalent to
 ASWAGANDHA | 1600 mg
 JATAMANSI | 600 mg
 JYOTISMATHI | 600 mg

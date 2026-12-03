@@ -205,8 +205,8 @@ export const doctorProducts = [
       },
       {
         title: "Composition",
-        summary: "Each capsule contains extracts equivalent to in mg: Bhuimlaki 600, Katuki 300, Punernava 200, Haridra 100, Bhringaraj 400, Kalmegh 300, Erandamool 100.",
-        content: "Each capsule contains extracts equivalent to in mg:\nBHUIMLAKI – 600 mg\nKATUKI – 300 mg\nPUNERNAVA – 200 mg\nHARIDRA – 100 mg\nBHRINGARAJ – 400 mg\nKALMEGH – 300 mg\nERANDAMOOL – 100 mg"
+        summary: "Each one gram film coated caplet contains extracts equivalent to in mg: Bhuimlaki 600, Katuki 300, Punernava 200, Haridra 100, Bhringaraj 400, Kalmegh 300, Erandamool 100.",
+        content: "Each one gram film coated caplet contains extracts equivalent to in mg:\nBHUIMLAKI – 600 mg\nKATUKI – 300 mg\nPUNERNAVA – 200 mg\nHARIDRA – 100 mg\nBHRINGARAJ – 400 mg\nKALMEGH – 300 mg\nERANDAMOOL – 100 mg"
       }
     ],
   },
