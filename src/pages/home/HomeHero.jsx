@@ -18,6 +18,7 @@ const CLAIMS = [
 const SLIDES = [
   {
     id: "jodit",
+    seal: { x: -83, y: -45 }, // seal spot on clear background, px from the image column's top-left
     product: "Jodit",
     area: "Bone & Joint Care",
     tab: "Bone & Joint",
@@ -31,6 +32,7 @@ const SLIDES = [
   },
   {
     id: "fitobac",
+    seal: { x: -198, y: -45 }, // seal spot on clear background, px from the image column's top-left
     product: "Fitobac",
     area: "Herbal Antibiotic",
     tab: "Herbal Antibiotic",
@@ -46,6 +48,7 @@ const SLIDES = [
   },
   {
     id: "hepo",
+    seal: { x: -98, y: -45 }, // seal spot on clear background, px from the image column's top-left
     product: "Hepo-TS",
     area: "Liver Care",
     tab: "Liver",
@@ -59,6 +62,7 @@ const SLIDES = [
   },
   {
     id: "stressdip",
+    seal: { x: 102, y: -5 }, // seal spot on clear background, px from the image column's top-left
     product: "StressDIP",
     area: "Stress & Anxiety",
     tab: "Stress & Anxiety",
@@ -75,6 +79,7 @@ const SLIDES = [
   },
   {
     id: "varicasia",
+    seal: { x: 102, y: -5 }, // seal spot on clear background, px from the image column's top-left
     product: "Varicasia",
     area: "Varicose Veins",
     tab: "Vascular",
@@ -161,6 +166,10 @@ const HomeHero = () => {
         </div>
 
         <div className="hm-hero__media">
+          <p className="hm-seal" style={slide.seal ? { "--seal-x": `${slide.seal.x}px`, "--seal-y": `${slide.seal.y}px` } : undefined}>
+            <span className="hm-seal__num">70–80%</span>
+            <span className="hm-seal__text">patients report joy of relief from the start</span>
+          </p>
           <AnimatePresence mode="wait">
             {slide.wideImage ? (
               <motion.figure key={slide.id} className="hm-hero__wide" style={slide.wideRatio ? { aspectRatio: slide.wideRatio } : undefined} {...fade}>
