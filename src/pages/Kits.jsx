@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { supabase } from "../supabaseClient";
 import { getOptimizedImageUrl } from "../utils/imageUrl";
@@ -7,10 +7,17 @@ import { displayPrice } from "../utils/priceUtils";
 import { kits as localKits, withLocalKitImages } from "../data/kits";
 import { updateSEO } from "../utils/seo";
 import { CheckIcon } from "../components/Icons";
+import { packHref } from "../data/packOptions";
 import storeBgImage from "../assets/optimized/store bg.webp";
 import "./Kits.css";
 
-const LIST_COLUMNS = "id, title, image, carouselImages, category, price, description, benefits, stock, weight";
+const LIST_COLUMNS = "id, title, image, carouselImages, category, type, price, description, benefits, stock, weight";
+
+const VIEWS = [
+  { key: "all", label: "All products" },
+  { key: "combo", label: "Combo packs" },
+  { key: "single", label: "Single products" },
+];
 
 const KITS_SEO = {
   title: "Herbal Combo packs | Eucrasia",
@@ -48,6 +55,10 @@ const mergeOne = (db) => {
 
 const Kits = () => {
   const [kits, setKits] = useState([]);
+  const [params, setParams] = useSearchParams();
+  const view = VIEWS.some((v) => v.key === params.get("view")) ? params.get("view") : "all";
+  const isSingle = (k) => k.type === "single";
+  const shown = kits.filter((k) => (view === "all" ? true : view === "single" ? isSingle(k) : !isSingle(k)));
   const [loading, setLoading] = useState(true);
   const [notifyMessage, setNotifyMessage] = useState("");
   const notifyTimeout = useRef(null);
@@ -73,11 +84,11 @@ const Kits = () => {
       try {
         const { getWithSWR } = await import("../utils/fetchCache");
         const fetchFromDb = async () => {
-          const { data, error } = await supabase.from("products").select(LIST_COLUMNS).eq("type", "kit");
+          const { data, error } = await supabase.from("products").select(LIST_COLUMNS).in("type", ["kit", "single"]);
           if (error) throw error;
           return data?.length ? mergeKits(data) : localKits;
         };
-        const initial = await getWithSWR("products:kits:v14", fetchFromDb, (fresh) => { if (!cancelled) setKits(fresh); });
+        const initial = await getWithSWR("products:kits:v15", fetchFromDb, (fresh) => { if (!cancelled) setKits(fresh); });
         if (!cancelled && initial) setKits(initial);
       } catch (err) {
         console.error(err);
@@ -104,7 +115,7 @@ const Kits = () => {
           <h1 className="eu-h1 kl-title">Premium Ayurveda products for daily wellness</h1>
           <p className="eu-lead kl-lead">Safe Aids to improve quality of life</p>
           {!loading && kits.length > 0 && (
-            <p className="kl-count">{kits.length} combo {kits.length === 1 ? "pack" : "packs"} available to order online</p>
+            <p className="kl-count">{kits.length} {kits.length === 1 ? "product" : "products"} available to order online</p>
           )}
         </div>
       </section>
@@ -122,9 +133,26 @@ const Kits = () => {
               <Link to="/contact" className="eu-btn eu-btn--solid">Talk to us</Link>
             </div>
           ) : (
-            <ul className="kl-grid">
-              {kits.map((kit) => <KitCard key={kit.id} kit={kit} onAdd={handleAddToCart} />)}
-            </ul>
+            <>
+              <div className="kl-views" role="tablist" aria-label="Filter products">
+                {VIEWS.map((v) => (
+                  <button
+                    key={v.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={view === v.key}
+                    className={`kl-view${view === v.key ? " is-on" : ""}`}
+                    onClick={() => setParams(v.key === "all" ? {} : { view: v.key }, { replace: true, preventScrollReset: true })}
+                  >
+                    {v.label}
+                    <span className="kl-view__n">{v.key === "all" ? kits.length : kits.filter((k) => (v.key === "single" ? isSingle(k) : !isSingle(k))).length}</span>
+                  </button>
+                ))}
+              </div>
+              <ul className="kl-grid">
+                {shown.map((kit) => <KitCard key={kit.id} kit={kit} onAdd={handleAddToCart} />)}
+              </ul>
+            </>
           )}
         </div>
       </section>
@@ -174,7 +202,7 @@ const KitCard = ({ kit, onAdd }) => {
 
   return (
     <li className="kl-card">
-      <Link to={`/product/${kit.id}`} className="kl-card__img" aria-label={`${kit.title} details`}>
+      <Link to={packHref(kit.id)} className="kl-card__img" aria-label={`${kit.title} details`}>
         <img src={getOptimizedImageUrl(images[active] || kit.image, "card")} alt="" loading="lazy" decoding="async" />
       </Link>
       {images.length > 1 && (
@@ -195,7 +223,7 @@ const KitCard = ({ kit, onAdd }) => {
       )}
       <div className="kl-card__body">
         {kit.category && <p className="kl-card__cat">{kit.category}</p>}
-        <h2 className="kl-card__title"><Link to={`/product/${kit.id}`}>{kit.title}</Link></h2>
+        <h2 className="kl-card__title"><Link to={packHref(kit.id)}>{kit.title}</Link></h2>
         {kit.description && <p className="kl-card__desc">{kit.description}</p>}
         {benefits.length > 0 && (
           <ul className="eu-checklist kl-card__benefits">
@@ -211,7 +239,7 @@ const KitCard = ({ kit, onAdd }) => {
             <button type="button" className="eu-btn eu-btn--solid" onClick={() => onAdd(kit)} disabled={outOfStock}>
               Add to cart
             </button>
-            <Link to={`/product/${kit.id}`} className="eu-btn eu-btn--line">Details</Link>
+            <Link to={packHref(kit.id)} className="eu-btn eu-btn--line">Details</Link>
           </div>
         </div>
       </div>

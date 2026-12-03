@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { supabase } from "../supabaseClient";
 import { displayPrice } from "../utils/priceUtils";
@@ -7,6 +7,7 @@ import { kits as localKits, withLocalKitImages } from "../data/kits";
 import { updateSEO } from "../utils/seo";
 import { loadTherapeuticIndex, hasTherapeuticIndex } from "../utils/therapeuticIndex";
 import { CheckIcon } from "../components/Icons";
+import { PACK_GROUPS, groupForProduct, packHref } from "../data/packOptions";
 import {
   ProductGallery, ProductSections, RelatedProducts, ProductSkeleton, ProductNotFound,
 } from "./product/ProductParts";
@@ -39,7 +40,13 @@ const mergeLocal = (data, local) => {
 
 const KitProduct = () => {
   const { kitId } = useParams();
-  const targetId = kitId === "varicasia-kit" ? "varicasia-combo-pack" : kitId;
+  const [params, setParams] = useSearchParams();
+  // A single product (e.g. StressDIP Gel) opens its combo page with that pack selected
+  const singleOf = groupForProduct(kitId);
+  const redirectTo = singleOf && singleOf.groupId !== kitId ? packHref(kitId) : null;
+  const targetId = redirectTo ? singleOf.groupId : kitId === "varicasia-kit" ? "varicasia-combo-pack" : kitId;
+  const packOptions = PACK_GROUPS[targetId] || null;
+  const [variants, setVariants] = useState({});
   const [kit, setKit] = useState(null);
   const [loading, setLoading] = useState(true);
   const [others, setOthers] = useState([]);
@@ -48,9 +55,15 @@ const KitProduct = () => {
   const notifyTimeout = useRef(null);
   const { addItem } = useCart();
 
+  const option = packOptions ? packOptions.find((o) => o.key === params.get("pack")) || packOptions[0] : null;
+  const isSingle = Boolean(option && option.id !== targetId);
+  // What the buy box sells: the combo itself, or the chosen single product
+  const current = isSingle ? variants[option.id] || null : kit;
+
   const handleAddToCart = () => {
-    addItem(kit.id, kit);
-    setNotifyMessage(`${kit.title} added to cart`);
+    if (!current) return;
+    addItem(current.id, current);
+    setNotifyMessage(`${current.title} added to cart`);
     if (notifyTimeout.current) clearTimeout(notifyTimeout.current);
     notifyTimeout.current = setTimeout(() => setNotifyMessage(""), 3000);
   };
@@ -97,10 +110,21 @@ const KitProduct = () => {
         .neq("id", targetId);
       if (!cancelled && data) setOthers(data.map(withLocalKitImages));
     })();
+    if (PACK_GROUPS[targetId]) {
+      (async () => {
+        const ids = PACK_GROUPS[targetId].map((o) => o.id).filter((id) => id !== targetId);
+        const { data } = await supabase
+          .from("products")
+          .select("id, title, image, carouselImages, price, stock, details")
+          .in("id", ids);
+        if (!cancelled && data) setVariants(Object.fromEntries(data.map((r) => [r.id, r])));
+      })();
+    }
     loadTherapeuticIndex(targetId).then((ti) => { if (!cancelled) setHasTi(hasTherapeuticIndex(ti)); });
     return () => { cancelled = true; };
   }, [targetId]);
 
+  if (redirectTo) return <Navigate to={redirectTo} replace />;
   if (loading) return <ProductSkeleton />;
   if (!kit) {
     return (
@@ -117,14 +141,19 @@ const KitProduct = () => {
     if (!Array.isArray(kit.details)) return null;
     return kit.details.find((d) => d.title && d.title.toLowerCase() === name) || null;
   };
-  const includes = findDetail("includes")?.content;
+  const singleIncludes = isSingle && current?.details?.find?.((d) => String(d.title).toLowerCase() === "includes")?.content;
+  const includes = isSingle ? singleIncludes || [option.note] : findDetail("includes")?.content;
   const includesList = Array.isArray(includes) ? includes : includes ? [includes] : kit.includes || [];
   const subtitle = findDetail("subtitle")?.content || kit.subtitle;
   const sections = (kit.details || []).filter((d) => !["includes", "subtitle"].includes(String(d.title).toLowerCase()));
-  const images = [kit.image, ...(kit.carouselImages || [])].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
+  const images = (isSingle && current ? [current.image, ...(current.carouselImages || [])] : [kit.image, ...(kit.carouselImages || [])])
+    .filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
   const benefits = splitBenefits(kit.benefits);
-  const outOfStock = (kit.stock ?? 0) === 0;
-  const price = displayPrice(kit.price);
+  const stock = current?.stock ?? 0;
+  const outOfStock = !current || stock === 0;
+  const price = current ? displayPrice(current.price) : "…";
+  const buyTitle = current?.title || kit.title;
+  const choosePack = (key) => setParams(key === "combo" ? {} : { pack: key }, { replace: true, preventScrollReset: true });
 
   return (
     <div className="eu-page pp">
@@ -141,12 +170,12 @@ const KitProduct = () => {
       </div>
 
       <div className="eu-wrap pp-top">
-        <ProductGallery images={images} title={kit.title} />
+        <ProductGallery images={images} title={buyTitle} />
 
         <div className="pp-buy">
           {kit.category && <p className="eu-kicker">{kit.category}</p>}
-          <h1 className="pp-title">{kit.title}</h1>
-          {subtitle && <p className="pp-subtitle">{subtitle}</p>}
+          <h1 className="pp-title">{isSingle && current ? current.title : kit.title}</h1>
+          {subtitle && !isSingle && <p className="pp-subtitle">{subtitle}</p>}
           {kit.description && <p className="eu-lead pp-desc">{kit.description}</p>}
 
           {benefits.length > 0 && (
@@ -156,9 +185,28 @@ const KitProduct = () => {
           )}
 
           <div className="pp-purchase">
+            {packOptions && (
+              <fieldset className="pp-packs">
+                <legend className="pp-mini-title">Choose your pack</legend>
+                <div className="pp-packs__opts">
+                  {packOptions.map((o) => {
+                    const row = o.id === targetId ? kit : variants[o.id];
+                    const on = o.key === option.key;
+                    return (
+                      <label key={o.key} className={`pp-pack${on ? " is-on" : ""}`}>
+                        <input type="radio" name="pack" value={o.key} checked={on} onChange={() => choosePack(o.key)} />
+                        <span className="pp-pack__label">{o.label}</span>
+                        <span className="pp-pack__note">{o.note}</span>
+                        <span className="pp-pack__price">{row ? displayPrice(row.price).replace(/^MRP:\s*/i, "") : "…"}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            )}
             <div className="pp-price-row">
               <p className="pp-price">{price}</p>
-              <p className={`pp-stock${outOfStock ? " is-out" : ""}`}>{outOfStock ? "Out of stock" : `${kit.stock} in stock`}</p>
+              <p className={`pp-stock${outOfStock ? " is-out" : ""}`}>{!current ? "Loading…" : outOfStock ? "Out of stock" : `${stock} in stock`}</p>
             </div>
             <button type="button" className="eu-btn eu-btn--solid eu-btn--block pp-add" onClick={handleAddToCart} disabled={outOfStock}>
               {outOfStock ? "Out of stock" : "Add to cart"}
@@ -204,7 +252,7 @@ const KitProduct = () => {
       {!outOfStock && (
         <div className="pp-mobilebar" aria-hidden="false">
           <div>
-            <p className="pp-mobilebar__title">{kit.title}</p>
+            <p className="pp-mobilebar__title">{buyTitle}</p>
             <p className="pp-mobilebar__price">{price}</p>
           </div>
           <button type="button" className="eu-btn eu-btn--solid eu-btn--sm" onClick={handleAddToCart}>Add to cart</button>

@@ -24,10 +24,30 @@ router.post("/create-order", requireAuth, async (req, res) => {
       return res.status(403).json({ error: "Access denied: User ID mismatch" });
     }
 
-    const items_total_paise = items.reduce((sum, it) => {
-      const price = Number(String(it.price || 0).replace(/[^0-9.]/g, ""));
-      return sum + Math.round(price * 100) * (it.quantity || 1);
-    }, 0);
+    // Price every item from the database, never from what the browser sent
+    const ids = [...new Set(items.map((it) => it.id).filter(Boolean))];
+    const { data: rows, error: priceError } = await supabase
+      .from("products")
+      .select("id, title, price, type")
+      .in("id", ids);
+    if (priceError) throw priceError;
+    const byId = new Map((rows || []).map((r) => [r.id, r]));
+    const firstAmount = (p) => {
+      const m = String(p ?? "").replace(/,/g, "").match(/\d+(\.\d+)?/);
+      return m ? Number(m[0]) : NaN;
+    };
+    const priced = [];
+    for (const it of items) {
+      const row = byId.get(it.id);
+      const amount = row ? firstAmount(row.price) : NaN;
+      const quantity = Math.max(1, Math.floor(Number(it.quantity) || 1));
+      if (!row || !["kit", "single"].includes(row.type) || !(amount > 0)) {
+        return res.status(400).json({ error: `Item not available to order: ${it.id}` });
+      }
+      priced.push({ id: row.id, title: row.title, price: row.price, amount, quantity });
+    }
+
+    const items_total_paise = priced.reduce((sum, it) => sum + Math.round(it.amount * 100) * it.quantity, 0);
 
     const shipping_paise = Math.round(Number(shipping_amount || 0) * 100);
     const total_amount_paise = items_total_paise + shipping_paise;
@@ -36,10 +56,10 @@ router.post("/create-order", requireAuth, async (req, res) => {
       return res.status(400).json({ error: "Minimum order amount is ₹1" });
     }
 
-    const orderItems = items.map((it) => ({
+    const orderItems = priced.map((it) => ({
       product_id: it.id,
-      title: it.kit?.title || it.title,
-      price: it.kit?.price || it.price,
+      title: it.title,
+      price: it.price,
       quantity: it.quantity,
     }));
 

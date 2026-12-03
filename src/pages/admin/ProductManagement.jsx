@@ -453,7 +453,7 @@ const ProductManagement = () => {
         try {
             let finalDetails = [];
 
-            if (formData.type === 'kit') {
+            if ((formData.type === 'kit' || formData.type === 'single')) {
                 let existingDetails = Array.isArray(formData.details) ? [...formData.details] : [];
                 const updateSection = (title, content, isArray = false) => {
                     if (!content) return;
@@ -555,7 +555,7 @@ const ProductManagement = () => {
             setNotice({
                 tone: 'success',
                 text: typeChanged
-                    ? `"${productData.title}" saved and moved to ${newType === 'kit' ? 'Combo packs' : 'D2D products'}.`
+                    ? `"${productData.title}" saved and moved to ${newType === 'kit' ? 'Combo packs' : newType === 'single' ? 'Single products' : 'D2D products'}.`
                     : `"${productData.title}" saved.`
             });
             setShowModal(false);
@@ -861,6 +861,7 @@ const ProductManagement = () => {
                     {[
                         { id: 'doctor', label: 'D2D Products' },
                         { id: 'kit', label: 'Combo packs' },
+                        { id: 'single', label: 'Single products' },
                     ].map((t) => (
                         <button
                             key={t.id}
@@ -1021,7 +1022,7 @@ const ProductManagement = () => {
                                     </div>
                                     <div className="min-w-0">
                                         <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
-                                            {currentProduct ? 'Edit product' : 'New product'} · {formData.type === 'kit' ? 'Combo pack' : 'D2D product'}
+                                            {currentProduct ? 'Edit product' : 'New product'} · {formData.type === 'kit' ? 'Combo pack' : formData.type === 'single' ? 'Single product' : 'D2D product'}
                                         </p>
                                         <h2 className="truncate text-lg font-bold text-slate-900">{formData.title || 'Untitled product'}</h2>
                                     </div>
@@ -1065,6 +1066,7 @@ const ProductManagement = () => {
                                         >
                                             <option value="doctor">Doctor Product</option>
                                             <option value="kit">Combo pack</option>
+                                            <option value="single">Single product</option>
                                         </select>
                                     </div>
                                     {!currentProduct && (
@@ -1255,7 +1257,7 @@ const ProductManagement = () => {
                                         <label className="block text-sm font-medium text-gray-700 mb-1">Weight (kg)</label>
                                         <input type="number" step="0.01" min="0" name="weight" value={formData.weight || ''} onChange={handleInputChange} className="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-amber-500 focus:border-amber-500 sm:text-sm p-2.5 border" placeholder="e.g. 0.5" />
                                     </div>
-                                    {formData.type === 'kit' && (
+                                    {(formData.type === 'kit' || formData.type === 'single') && (
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Stock<RequiredMark /></label>
                                             <input required type="number" min="0" name="stock" value={formData.stock ?? ''} onChange={handleInputChange} className="block w-full border-gray-300 rounded-lg shadow-sm focus:ring-amber-500 focus:border-amber-500 sm:text-sm p-2.5 border" />
@@ -1356,7 +1358,7 @@ const ProductManagement = () => {
                                     </>
                                 )}
 
-                                {formData.type === 'kit' && (
+                                {(formData.type === 'kit' || formData.type === 'single') && (
                                     <>
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 mb-1">Benefits (Comma separated)</label>

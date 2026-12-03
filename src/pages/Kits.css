@@ -73,3 +73,16 @@
   .kl-card__buy { flex-direction: column; align-items: stretch; }
   .kl-card__actions .eu-btn { flex: 1; }
 }
+
+/* Combo / single filter */
+.kl-views { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+.kl-view {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; cursor: pointer;
+  border: 1.5px solid var(--eu-line); border-radius: 999px; background: #fff;
+  font: 500 15px/1 var(--eu-ff-text, "Outfit", system-ui, sans-serif); color: var(--eu-forest);
+}
+.kl-view:hover { border-color: #9cc9b4; }
+.kl-view.is-on { background: var(--eu-forest); border-color: var(--eu-forest); color: #fff; }
+.kl-view:focus-visible { outline: 2px solid var(--eu-emerald); outline-offset: 2px; }
+.kl-view__n { font-size: 12px; padding: 2px 7px; border-radius: 999px; background: var(--eu-mint); color: var(--eu-forest); }
+.kl-view.is-on .kl-view__n { background: rgba(255, 255, 255, 0.18); color: #fff; }
