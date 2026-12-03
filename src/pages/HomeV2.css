@@ -203,6 +203,49 @@
   max-width: 32ch;
 }
 .hm-hero__note { font-size: 14.5px; color: var(--slate); margin: 0; }
+.hm-hero__claim {
+  margin: 18px 0 0;
+  padding: 6px 0 6px 16px;
+  border-left: 3px solid var(--brass);
+  max-width: 40ch;
+}
+.hm-hero__claim-title {
+  margin: 0;
+  font-family: var(--ff-disp);
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.2;
+  color: var(--forest);
+}
+.hm-hero__claim-sub { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--forest-2); }
+
+/* Strip of the three promises under the slider */
+.hm-claims { background: var(--mint); border-top: 1px solid var(--mint-2); color: var(--forest); }
+.hm-claims__list {
+  list-style: none;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hm-claims__item {
+  padding: clamp(26px, 3vw, 38px) clamp(18px, 2.4vw, 36px);
+  border-left: 1px solid #b7e4cf;
+}
+.hm-claims__item:first-child { border-left: 0; padding-left: 0; }
+.hm-claims__big {
+  margin: 0;
+  font-family: var(--ff-disp);
+  font-size: clamp(40px, 4vw, 56px);
+  line-height: 1;
+  color: var(--emerald);
+}
+.hm-claims__title {
+  margin: 0;
+  font-family: var(--ff-disp);
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.15;
+  color: var(--forest);
+}
+.hm-claims__text { margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: var(--forest-2); max-width: 34ch; }
 .hm-hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -725,6 +768,9 @@
 }
 
 @media (max-width: 900px) {
+  .hm-claims__list { grid-template-columns: 1fr; }
+  .hm-claims__item, .hm-claims__item:first-child { padding: 22px 0; border-left: 0; border-top: 1px solid #b7e4cf; }
+  .hm-claims__item:first-child { border-top: 0; }
   .hm { font-size: 16.5px; }
   .hm-hero__grid { grid-template-columns: 1fr; min-height: 0; gap: 28px; }
   .hm-hero__bg { display: none; }

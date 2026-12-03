@@ -9,6 +9,12 @@ import stressHero from "../../assets/optimized/stressdip-hero.webp";
 import varicasiaHero from "../../assets/optimized/varicasia-hero.webp";
 
 // Copy is unchanged from the previous hero carousel.
+// The client's three promises: shown as a callout on each slide and all together in the strip below.
+const CLAIMS = [
+  { big: "70–80%", text: "of patients report joy of relief from the start" },
+  { title: "From Agony to bliss", text: "Curated to cure/manage chronic afflictions" },
+  { title: "Maximum clinical outcomes", text: "Ayurvedic Products designed to provide maximum clinical outcomes" },
+];
 const SLIDES = [
   {
     id: "jodit",
@@ -17,7 +23,7 @@ const SLIDES = [
     tab: "Bone & Joint",
     headline: "Ayurveda Redesigned for Bone & Joint Health",
     line: "Jodit helps reduce pain and stiffness and supports better mobility.",
-    note: "Joy of relief from the start (as reported by 70 to 80% patients)",
+    claim: { title: "Joy of relief from the start", sub: "As reported by 70 to 80% patients" },
     wideImage: joditHero,
     wideAlt: "Jodit Caplets packs with Ayurvedic herbs, beside an illustrated knee joint",
     badges: ["Ayurvedic formulation", "Clinically oriented", "Trusted by physicians"],
@@ -30,7 +36,7 @@ const SLIDES = [
     tab: "Herbal Antibiotic",
     headline: "Broad-Spectrum Ayurvedic Antimicrobial Support",
     line: "Fitobac is used for respiratory, urinary, GI tract and skin infections, with antibacterial, antifungal, antiviral and antiprotozoal action.",
-    note: "From Agony to bliss. Curated to cure/manage chronic afflictions.",
+    claim: { title: "From Agony to bliss.", sub: "Curated to cure/manage chronic afflictions." },
     wideImage: fitobacHero,
     wideRatio: "1184 / 887",
     fade: "tight",
@@ -45,7 +51,7 @@ const SLIDES = [
     tab: "Liver",
     headline: "Ayurvedic Support for Healthy Liver Function",
     line: "Hepo-TS helps maintain liver health and supports detoxification and overall metabolic balance.",
-    note: "Ayurvedic Products designed to provide maximum clinical outcomes",
+    claim: { title: "Maximum clinical outcomes", sub: "Ayurvedic Products designed to provide maximum clinical outcomes" },
     wideImage: hepoHero,
     wideAlt: "Hepo-TS Caplets packs with Ayurvedic herbs and amla, beside an illustrated liver",
     badges: ["Ayurvedic formulation", "Clinically oriented", "Trusted by physicians"],
@@ -59,6 +65,7 @@ const SLIDES = [
     headline: "When stress levels rise, choose a calmer routine",
     line: "StressDIP Caplets + Gel work together to calm stress, ease anxiety and support restful sleep.",
     note: "Combo pack: StressDIP Caplets and StressDIP Gel",
+    claim: { title: "Maximum clinical outcomes", sub: "Ayurvedic Products designed to provide maximum clinical outcomes" },
     wideImage: stressHero,
     wideRatio: "971 / 864",
     wideAlt: "StressDIP Caplets pack and StressDIP Gel tube on stone with lavender",
@@ -74,6 +81,7 @@ const SLIDES = [
     headline: "For varicose veins & chronic venous insufficiency",
     line: "Varicasia Caplets + Gel work together to strengthen veins, improve circulation and ease leg pain and swelling.",
     note: "30-day caplets pack and topical gel",
+    claim: { title: "From Agony to bliss.", sub: "Curated to cure/manage chronic afflictions." },
     wideImage: varicasiaHero,
     wideRatio: "971 / 864",
     wideAlt: "Varicasia Caplets pack and Varicasia Gel tube on stone with lavender",
@@ -129,6 +137,12 @@ const HomeHero = () => {
               <h2 className="hm-hero__headline">{slide.headline}</h2>
               <p className="hm-hero__line">{slide.line}</p>
               {slide.note && <p className="hm-hero__note">{slide.note}</p>}
+              {slide.claim && (
+                <div className="hm-hero__claim">
+                  <p className="hm-hero__claim-title">{slide.claim.title}</p>
+                  <p className="hm-hero__claim-sub">{slide.claim.sub}</p>
+                </div>
+              )}
             </motion.div>
           </AnimatePresence>
 
@@ -199,6 +213,17 @@ const HomeHero = () => {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="hm-claims">
+        <ul className="hm-wrap hm-claims__list" aria-label="Why patients choose Eucrasia">
+          {CLAIMS.map((c) => (
+            <li key={c.text} className="hm-claims__item">
+              {c.big ? <p className="hm-claims__big">{c.big}</p> : <p className="hm-claims__title">{c.title}</p>}
+              <p className="hm-claims__text">{c.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
