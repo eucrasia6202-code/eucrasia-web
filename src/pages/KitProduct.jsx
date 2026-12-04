@@ -7,7 +7,7 @@ import { kits as localKits, withLocalKitImages } from "../data/kits";
 import { updateSEO } from "../utils/seo";
 import { loadTherapeuticIndex, hasTherapeuticIndex } from "../utils/therapeuticIndex";
 import { CheckIcon } from "../components/Icons";
-import { PACK_GROUPS, groupForProduct, packHref } from "../data/packOptions";
+import { PACK_GROUPS, groupForProduct, packHref, unitFor } from "../data/packOptions";
 import {
   ProductGallery, ProductSections, RelatedProducts, ProductSkeleton, ProductNotFound,
 } from "./product/ProductParts";
@@ -153,6 +153,7 @@ const KitProduct = () => {
   const outOfStock = !current || stock === 0;
   const price = current ? displayPrice(current.price) : "…";
   const buyTitle = current?.title || kit.title;
+  const unit = current ? unitFor(current.id) : "";
   const choosePack = (key) => setParams(key === "combo" ? {} : { pack: key }, { replace: true, preventScrollReset: true });
 
   return (
@@ -176,7 +177,9 @@ const KitProduct = () => {
           {kit.category && <p className="eu-kicker">{kit.category}</p>}
           <h1 className="pp-title">{isSingle && current ? current.title : kit.title}</h1>
           {subtitle && !isSingle && <p className="pp-subtitle">{subtitle}</p>}
-          {kit.description && <p className="eu-lead pp-desc">{kit.description}</p>}
+          {(isSingle && current?.description ? current.description : kit.description) && (
+            <p className="eu-lead pp-desc">{isSingle && current?.description ? current.description : kit.description}</p>
+          )}
 
           {benefits.length > 0 && (
             <ul className="eu-checklist pp-benefits">
@@ -205,7 +208,7 @@ const KitProduct = () => {
               </fieldset>
             )}
             <div className="pp-price-row">
-              <p className="pp-price">{price}</p>
+              <p className="pp-price">{price}{unit && <span className="pp-price__unit">{unit}</span>}</p>
               <p className={`pp-stock${outOfStock ? " is-out" : ""}`}>{!current ? "Loading…" : outOfStock ? "Out of stock" : `${stock} in stock`}</p>
             </div>
             <button type="button" className="eu-btn eu-btn--solid eu-btn--block pp-add" onClick={handleAddToCart} disabled={outOfStock}>
@@ -253,7 +256,7 @@ const KitProduct = () => {
         <div className="pp-mobilebar" aria-hidden="false">
           <div>
             <p className="pp-mobilebar__title">{buyTitle}</p>
-            <p className="pp-mobilebar__price">{price}</p>
+            <p className="pp-mobilebar__price">{price}{unit && <span className="pp-price__unit">{unit}</span>}</p>
           </div>
           <button type="button" className="eu-btn eu-btn--solid eu-btn--sm" onClick={handleAddToCart}>Add to cart</button>
         </div>

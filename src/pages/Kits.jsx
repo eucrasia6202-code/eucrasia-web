@@ -7,7 +7,7 @@ import { displayPrice } from "../utils/priceUtils";
 import { kits as localKits, withLocalKitImages } from "../data/kits";
 import { updateSEO } from "../utils/seo";
 import { CheckIcon } from "../components/Icons";
-import { packHref } from "../data/packOptions";
+import { packHref, unitFor } from "../data/packOptions";
 import storeBgImage from "../assets/optimized/store bg.webp";
 import "./Kits.css";
 
@@ -88,7 +88,7 @@ const Kits = () => {
           if (error) throw error;
           return data?.length ? mergeKits(data) : localKits;
         };
-        const initial = await getWithSWR("products:kits:v15", fetchFromDb, (fresh) => { if (!cancelled) setKits(fresh); });
+        const initial = await getWithSWR("products:kits:v16", fetchFromDb, (fresh) => { if (!cancelled) setKits(fresh); });
         if (!cancelled && initial) setKits(initial);
       } catch (err) {
         console.error(err);
@@ -232,7 +232,7 @@ const KitCard = ({ kit, onAdd }) => {
         )}
         <div className="kl-card__buy">
           <div>
-            <p className="kl-card__price">{displayPrice(kit.price)}</p>
+            <p className="kl-card__price">{displayPrice(kit.price)}{unitFor(kit.id) && <span className="pp-price__unit">{unitFor(kit.id)}</span>}</p>
             <p className={`kl-card__stock${outOfStock ? " is-out" : ""}`}>{outOfStock ? "Out of stock" : `${kit.stock} in stock`}</p>
           </div>
           <div className="kl-card__actions">

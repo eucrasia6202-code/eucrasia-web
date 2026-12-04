@@ -86,3 +86,7 @@
 .kl-view:focus-visible { outline: 2px solid var(--eu-emerald); outline-offset: 2px; }
 .kl-view__n { font-size: 12px; padding: 2px 7px; border-radius: 999px; background: var(--eu-mint); color: var(--eu-forest); }
 .kl-view.is-on .kl-view__n { background: rgba(255, 255, 255, 0.18); color: #fff; }
+
+/* Pack size after the MRP on cards */
+.kl-card__price .pp-price__unit { margin-left: 8px; font-size: 14px; font-weight: 600; color: var(--eu-emerald); white-space: nowrap; }
+.kl-card__price .pp-price__unit::before { content: "·"; margin-right: 6px; color: #94a3b8; }

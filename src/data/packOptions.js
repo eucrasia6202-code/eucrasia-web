@@ -3,9 +3,9 @@
 // treat it like any other product. Single products use type "single".
 export const PACK_GROUPS = {
   "stressdip-kit": [
-    { id: "stressdip-kit", key: "combo", label: "Combo pack", note: "Caplets + Gel" },
-    { id: "stressdip-caplets", key: "caplets", label: "Caplets only", note: "StressDIP Caplets" },
-    { id: "stressdip-gel", key: "gel", label: "Gel only", note: "StressDIP Gel, 120 g" },
+    { id: "stressdip-kit", key: "combo", label: "Combo pack", note: "30 caplets + 120 g gel", unit: "30 caplets + 120 g gel" },
+    { id: "stressdip-caplets", key: "caplets", label: "Caplets only", note: "30 caplets · 30 days pack", unit: "30 caplets" },
+    { id: "stressdip-gel", key: "gel", label: "Gel only", note: "StressDIP Gel, 120 g", unit: "120 g" },
   ],
 };
 
@@ -26,3 +26,6 @@ export const packHref = (id) => {
     ? `/product/${match.groupId}`
     : `/product/${match.groupId}?pack=${match.option.key}`;
 };
+
+/** Pack size shown after the MRP (kept out of the stored price so totals parse cleanly). */
+export const unitFor = (id) => groupForProduct(id)?.option.unit || "";

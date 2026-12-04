@@ -253,3 +253,9 @@
   .pp-pack__note { grid-column: 1; }
   .pp-pack__price { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 }
+
+/* Pack size after the MRP, e.g. "MRP: ₹480 · 30 caplets" */
+.pp-price__unit { margin-left: 10px; font-family: var(--eu-ff-text, "Outfit", system-ui, sans-serif); font-size: 0.5em; font-weight: 600; color: var(--eu-emerald); white-space: nowrap; vertical-align: middle; }
+.pp-price__unit::before { content: "·"; margin-right: 8px; color: #94a3b8; }
+.pp-mobilebar__price .pp-price__unit { display: block; margin: 2px 0 0; font-size: 12px; }
+.pp-mobilebar__price .pp-price__unit::before { content: none; }
