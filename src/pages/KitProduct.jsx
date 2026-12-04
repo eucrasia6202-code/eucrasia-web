@@ -115,7 +115,7 @@ const KitProduct = () => {
         const ids = PACK_GROUPS[targetId].map((o) => o.id).filter((id) => id !== targetId);
         const { data } = await supabase
           .from("products")
-          .select("id, title, image, carouselImages, price, stock, details")
+          .select("id, title, image, carouselImages, price, stock, details, description, benefits")
           .in("id", ids);
         if (!cancelled && data) setVariants(Object.fromEntries(data.map((r) => [r.id, r])));
       })();
@@ -148,7 +148,7 @@ const KitProduct = () => {
   const sections = (kit.details || []).filter((d) => !["includes", "subtitle"].includes(String(d.title).toLowerCase()));
   const images = (isSingle && current ? [current.image, ...(current.carouselImages || [])] : [kit.image, ...(kit.carouselImages || [])])
     .filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
-  const benefits = splitBenefits(kit.benefits);
+  const benefits = splitBenefits(isSingle && current?.benefits ? current.benefits : kit.benefits);
   const stock = current?.stock ?? 0;
   const outOfStock = !current || stock === 0;
   const price = current ? displayPrice(current.price) : "…";
@@ -183,7 +183,7 @@ const KitProduct = () => {
 
           {benefits.length > 0 && (
             <ul className="eu-checklist pp-benefits">
-              {benefits.slice(0, 6).map((b) => <li key={b}><CheckIcon className="eu-ico" /><span>{b}</span></li>)}
+              {benefits.slice(0, 8).map((b) => <li key={b}><CheckIcon className="eu-ico" /><span>{b}</span></li>)}
             </ul>
           )}
 
